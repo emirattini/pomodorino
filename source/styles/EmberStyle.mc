@@ -21,7 +21,7 @@ class EmberStyle extends Style {
         var s = dc.getWidth() / 390.0;
         Draw.clear(dc);
 
-        Draw.goalSegments(dc, cx, cy, cx - (8 * s).toNumber(), (7 * s).toNumber(), f.today, f.goal);
+        Draw.goalSegments(dc, cx, cy, cx - (8 * s).toNumber(), (7 * s).toNumber(), f.today, f.goal, f.part);
         drawSession(dc, cx, cy, cx - (58 * s).toNumber(), (14 * s).toNumber(), f);
 
         var rText = cx - (33 * s).toNumber();

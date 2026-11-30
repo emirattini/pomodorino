@@ -62,6 +62,12 @@ class MonoStyle extends Style {
                 dc.setColor(Theme.GOAL, Graphics.COLOR_TRANSPARENT);
                 dc.fillRectangle(x, y, sq, sq);
             } else {
+                // Focus cut short fills the square from the left, as far as it goes.
+                var p = Draw.partOf(i, f.today, f.part);
+                if (p > 0.0) {
+                    dc.setColor(Theme.GOAL_PART, Graphics.COLOR_TRANSPARENT);
+                    dc.fillRectangle(x, y, (sq * p).toNumber(), sq);
+                }
                 dc.setColor(0x555555, Graphics.COLOR_TRANSPARENT);
                 dc.setPenWidth(1);
                 dc.drawRectangle(x, y, sq, sq);

@@ -38,7 +38,9 @@ class PomoGlanceView extends WatchUi.GlanceView {
         var session = IDLE; // the phase the app is in, even if its timer ran out while it was closed
         if (st instanceof Dictionary && st["ph"] instanceof Number && st["ph"] != IDLE) {
             session = st["ph"] as Number;
-            var dur = duration(session);
+            // The length the phase started with ("len", from 1.2), else the settings'.
+            var len = st["len"];
+            var dur = (len instanceof Number && len > 0) ? len : duration(session);
             var elapsed = 0; // seconds into the current session
             if (st["run"] == true && st["end"] instanceof Number) {
                 var left = (st["end"] as Number) - now;

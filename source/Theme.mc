@@ -10,6 +10,7 @@ module Theme {
     const SHORT = 0x44DD88;
     const LONG = 0x44AAFF;
     const GOAL = 0xFFB000;
+    const GOAL_PART = 0x8C6100; // focus cut short: part of a pomodoro, not counted in the goal (GOAL * 0.55)
     const TRACK = 0x2A2A2A;
     const DIM = 0x8A8A8A;
 

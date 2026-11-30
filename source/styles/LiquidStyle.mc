@@ -24,7 +24,7 @@ class LiquidStyle extends Style {
         Draw.clear(dc);
         var col = (f.running || f.phase == PomoEngine.IDLE) ? f.color : Theme.shade(f.color, 0.6);
 
-        Draw.goalSegments(dc, cx, cy, cx - (8 * s).toNumber(), (6 * s).toNumber(), f.today, f.goal);
+        Draw.goalSegments(dc, cx, cy, cx - (8 * s).toNumber(), (6 * s).toNumber(), f.today, f.goal, f.part);
 
         var rS = cx - (54 * s).toNumber();
         if (f.frac > 0.0) {

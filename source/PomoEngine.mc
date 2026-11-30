@@ -48,6 +48,8 @@ module PomoEngine {
     // rem: seconds left when not running
     // rdy: not running and not yet started (vs. paused)
     // cyc: pomodoros completed in the current set (resets after long break)
+    // len: full length of the current phase in seconds, fixed when it starts (0: not known, use the settings).
+    //      A setting changed mid-phase applies from the next phase, so this one keeps its own length.
     function loadState() as Dictionary {
         return merge({
             "ph" => IDLE,
@@ -55,7 +57,8 @@ module PomoEngine {
             "end" => 0,
             "rem" => 0,
             "rdy" => true,
-            "cyc" => 0
+            "cyc" => 0,
+            "len" => 0
         }, KEY_STATE);
     }
 
@@ -67,6 +70,26 @@ module PomoEngine {
             return (settings["long"] as Number) * 60;
         }
         return (settings["focus"] as Number) * 60;
+    }
+
+    // Length of the phase in progress: the one it started with, else the settings' (states saved before "len").
+    function length(state as Dictionary, settings as Dictionary) as Number {
+        var len = state["len"];
+        var ph = state["ph"] as Number;
+        return (ph != IDLE && len instanceof Number && len > 0) ? len : duration(ph, settings);
+    }
+
+    // Puts `phase` at its full length from the settings: running from `at`, or waiting for START.
+    function begin(state as Dictionary, settings as Dictionary, phase as Number, at as Number, run as Boolean) as Void {
+        var dur = duration(phase, settings);
+        state["ph"] = phase;
+        state["len"] = dur;
+        state["rem"] = dur;
+        state["run"] = run;
+        state["rdy"] = !run;
+        if (run) {
+            state["end"] = at + dur;
+        }
     }
 
     // Moves past the current phase, which ended at `endedAt`.
@@ -81,25 +104,25 @@ module PomoEngine {
             cyc = 0;
         }
         state["cyc"] = cyc;
-        state["ph"] = next;
-        var dur = duration(next, settings);
-        if (autoStart) {
-            state["run"] = true;
-            state["end"] = endedAt + dur;
-            state["rdy"] = false;
-        } else {
-            state["run"] = false;
-            state["rem"] = dur;
-            state["rdy"] = true;
+        begin(state, settings, next, endedAt, autoStart);
+    }
+
+    // "Break now": ends the focus early and starts a short break at `now`. The cut-short pomodoro isn't one
+    // of the set, so the long break still comes after `every` full ones.
+    function breakNow(state as Dictionary, settings as Dictionary, now as Number) as Void {
+        if (state["ph"] == FOCUS) {
+            begin(state, settings, SHORT_BREAK, now, true);
         }
     }
 
     // Rolls the state forward to `now`.
-    // Returns [completed focus end times (Array<Number>), last ended phase or null].
+    // Returns [completed focus end times (Array<Number>), last ended phase or null,
+    //          their lengths in seconds (Array<Number>, same order)].
     // Auto-start never chains past a long break, so an ignored timer stops
     // after one full set instead of counting pomodoros all night.
     function roll(state as Dictionary, settings as Dictionary, now as Number) as Array {
         var done = [] as Array<Number>;
+        var lengths = [] as Array<Number>;
         var last = null;
         var guard = 0;
         while ((state["run"] as Boolean) && now >= (state["end"] as Number) && guard < 20) {
@@ -108,12 +131,13 @@ module PomoEngine {
             var endedAt = state["end"] as Number;
             if (ended == FOCUS) {
                 done.add(endedAt);
+                lengths.add(length(state, settings));
             }
             last = ended;
             var auto = (settings["auto"] as Boolean) && ended != LONG_BREAK;
             advance(state, settings, endedAt, auto);
         }
-        return [done, last];
+        return [done, last, lengths];
     }
 
     // Schedules the background wake-up for the end of the running phase.

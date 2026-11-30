@@ -34,7 +34,7 @@ class TestController extends PomoController {
 // the watch has no server key: nothing can leave the simulator.
 module ControllerTest {
 
-    const KEYS = ["state", "settings", "task", "hist", "pending", "taskCache", "deviceKey"];
+    const KEYS = ["state", "settings", "task", "hist", "focus", "pending", "taskCache", "deviceKey"];
     const NOON_OFFSET = 43200;
 
     function begin() as Dictionary {
@@ -415,6 +415,132 @@ module ControllerTest {
             && Check.eq(logger, "no question", c.askContinue, false)
             && Check.eq(logger, "time kept", task(c)["foc"], 600)
             && Check.eq(logger, "nothing queued", TaskSync.pendingCount(), 0);
+        end(saved);
+        return ok;
+    }
+
+    // ---- Break now, and focus cut short ----
+
+    (:test)
+    function breakNowKeepsTheFocusTime(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask(serverTask("t1", 0));
+        c.toggle();
+        c.wait(900);
+        c.breakNow();
+        var today = Stats.dayKey(noon());
+        var ok = Check.eq(logger, "phase", c.phase(), PomoEngine.SHORT_BREAK)
+            && Check.eq(logger, "break running", c.isRunning(), true)
+            && Check.eq(logger, "break ends", c.endTime(), noon() + 900 + 300)
+            && Check.eq(logger, "not a pomodoro", c.stats.todayCount(), 0)
+            && Check.eq(logger, "pomodoros in the set", c.cycle(), 0)
+            && Check.eq(logger, "focus cut short s", c.stats.partialOn(today), 900)
+            && Check.eq(logger, "focus min today", c.stats.focusMinOn(today, 25), 15)
+            && Check.eq(logger, "task focus s", task(c)["foc"], 900)
+            && Check.eq(logger, "task pomodoros", task(c)["pom"], 0)
+            && Check.eq(logger, "interrupted", task(c)["int"], true);
+        c.wait(300);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "then focus", c.phase(), PomoEngine.FOCUS)
+            && Check.eq(logger, "full length", c.remaining(), 1500);
+        end(saved);
+        return ok;
+    }
+
+    // Only for a focus that has started: not in a break, not before START, not when idle.
+    (:test)
+    function breakNowOnlyDuringAFocus(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.breakNow();
+        var ok = Check.eq(logger, "idle", c.phase(), PomoEngine.IDLE);
+        c.toggle();
+        c.wait(1500);
+        c.tick(false);
+        c.breakNow();
+        ok = ok && Check.eq(logger, "break waits", c.isRunning(), false);
+        c.skipBreak();
+        c.restartSession(); // focus ready, not started
+        c.breakNow();
+        ok = ok && Check.eq(logger, "focus not started", c.phase(), PomoEngine.FOCUS)
+            && Check.eq(logger, "no time cut short", c.stats.partialOn(Stats.dayKey(noon())), 0);
+        end(saved);
+        return ok;
+    }
+
+    // A paused focus: only the time before the pause counts.
+    (:test)
+    function breakNowFromAPause(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.toggle();
+        c.wait(600);
+        c.toggle();
+        c.wait(3600);
+        c.breakNow();
+        var ok = Check.eq(logger, "cut short s", c.stats.partialOn(Stats.dayKey(noon())), 600)
+            && Check.eq(logger, "break ends", c.endTime(), noon() + 4200 + 300);
+        end(saved);
+        return ok;
+    }
+
+    // Restart and Stop also keep the focus time in the statistics.
+    (:test)
+    function restartAndStopCountTheFocusTime(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.toggle();
+        c.wait(300);
+        c.restartSession();
+        c.toggle();
+        c.wait(120);
+        c.stopAll();
+        var ok = Check.eq(logger, "cut short s", c.stats.partialOn(Stats.dayKey(noon())), 420)
+            && Check.eq(logger, "no pomodoro", c.stats.todayCount(), 0);
+        end(saved);
+        return ok;
+    }
+
+    // Finishing a task in the middle of a focus: the minutes go to the task once, and to the day.
+    (:test)
+    function finishMidFocusCountsOnce(logger as Logger) as Boolean {
+        var saved = begin();
+        if (!offline(logger)) {
+            end(saved);
+            return false;
+        }
+        var c = new TestController(noon());
+        c.startTask(serverTask("t1", 0));
+        c.toggle();
+        c.wait(600);
+        c.finishTask(false);
+        var ok = Check.eq(logger, "session min", session(0)["focusMin"], 10)
+            && Check.eq(logger, "day cut short s", c.stats.partialOn(Stats.dayKey(noon())), 600);
+        end(saved);
+        return ok;
+    }
+
+    // ---- a setting changed during a session ----
+
+    // The running pomodoro keeps its length: the task and the day get 25 minutes, the next focus is 30.
+    (:test)
+    function focusLengthChangedMidPomodoro(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask(serverTask("t1", 0));
+        c.toggle();
+        c.wait(600);
+        c.setSetting("focus", 30);
+        var ok = Check.eq(logger, "length shown", c.total(), 1500)
+            && Check.eq(logger, "focus so far", c.partialFocus(), 600);
+        c.wait(900);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "task focus s", task(c)["foc"], 1500)
+            && Check.eq(logger, "day focus min", c.stats.focusMinOn(Stats.dayKey(noon()), 30), 25);
+        c.skipBreak();
+        ok = ok && Check.eq(logger, "next focus", c.total(), 1800)
+            && Check.eq(logger, "next focus left", c.remaining(), 1800);
         end(saved);
         return ok;
     }

@@ -78,6 +78,15 @@ class ClassicStyle extends Style {
             var done = i < f.today;
             dc.setColor(done ? TOMATO : 0x3A2E28, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(x, y, r);
+            // Focus cut short ripens the next tomato from the bottom up, as far as it goes.
+            var p = done ? 0.0 : Draw.partOf(i, f.today, f.part);
+            if (p > 0.0 && (dc has :setClip)) {
+                var h = (2 * r * p).toNumber() + 1;
+                dc.setClip(x - r - 1, y + r + 1 - h, 2 * r + 2, h);
+                dc.setColor(Theme.shade(TOMATO, 0.6), Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x, y, r);
+                dc.clearClip();
+            }
             dc.setColor(done ? SAGE : 0x2E3A30, Graphics.COLOR_TRANSPARENT);
             dc.fillPolygon([[x - l, y - r + 1], [x, y - r + 3 * l / 5], [x + l, y - r + 1], [x, y - r - 2 * l / 5]]);
         }

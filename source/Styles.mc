@@ -15,6 +15,7 @@ class Frame {
     var end as Number = 0;        // epoch seconds
     var minutes as Number = 25;   // session length
     var today as Number = 0;
+    var part as Float = 0.0;      // focus cut short today, in pomodoros (0.6 = 15 of 25 min): drawn, not counted
     var goal as Number = 1;
     var streak as Number = 0;
     var cycle as Number = 0;
@@ -40,6 +41,8 @@ function buildFrame(ctrl as PomoController, demo as Boolean) as Frame {
     f.minutes = total / 60;
     f.goal = ctrl.goal();
     f.today = ctrl.stats.todayCount();
+    f.part = ctrl.stats.partialOn(Stats.dayKey(Stats.todayNoon())).toFloat()
+        / PomoEngine.duration(PomoEngine.FOCUS, ctrl.settings);
     f.streak = ctrl.stats.streak(f.goal);
     f.cycle = ctrl.cycle();
     f.every = ctrl.settings["every"] as Number;
@@ -118,22 +121,30 @@ module Draw {
         }
     }
 
-    // Daily goal as one segment per pomodoro, starting at 12 o'clock.
-    function goalSegments(dc as Dc, cx as Number, cy as Number, r as Number, pen as Number, count as Number, goal as Number) as Void {
+    // How much of goal slot `i` (0-based) the focus cut short fills, 0..1, after `count` full pomodoros.
+    function partOf(i as Number, count as Number, part as Float) as Float {
+        var fill = count + part - i;
+        return fill <= 0.0 ? 0.0 : (fill >= 1.0 ? 1.0 : fill);
+    }
+
+    // Daily goal as one segment per pomodoro, starting at 12 o'clock. The focus cut short fills the next
+    // segments in a dimmer gold, as far as it goes.
+    function goalSegments(dc as Dc, cx as Number, cy as Number, r as Number, pen as Number, count as Number, goal as Number, part as Float) as Void {
         var n = goal < 1 ? 1 : goal;
         var dark = Theme.shade(Theme.GOAL, 0.22);
         dc.setPenWidth(pen);
-        if (n == 1) {
-            dc.setColor(count >= 1 ? Theme.GOAL : dark, Graphics.COLOR_TRANSPARENT);
-            dc.drawCircle(cx, cy, r);
-            return;
-        }
-        var span = 360.0 / n;
-        var gap = n <= 12 ? 4.0 : 2.5;
+        var span = n == 1 ? 360.0 : 360.0 / n;
+        var gap = n == 1 ? 0.0 : (n <= 12 ? 4.0 : 2.5);
         for (var i = 0; i < n; i++) {
             var start = 90 - i * span - gap / 2;
+            var len = span - gap;
             dc.setColor(i < count ? Theme.GOAL : dark, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, start, start - (span - gap));
+            arcCw(dc, cx, cy, r, start, len);
+            var p = i < count ? 0.0 : partOf(i, count, part);
+            if (p > 0.0) {
+                dc.setColor(Theme.GOAL_PART, Graphics.COLOR_TRANSPARENT);
+                arcCw(dc, cx, cy, r, start, len * p);
+            }
         }
     }
 

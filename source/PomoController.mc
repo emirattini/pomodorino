@@ -76,13 +76,16 @@ class PomoController {
         var res = PomoEngine.roll(state, settings, nowSec());
         var done = res[0] as Array;
         var ended = res[1];
+        var lengths = res[2] as Array;
+        var focusSec = 0;
         for (var i = 0; i < done.size(); i++) {
-            stats.record(done[i] as Number, goal());
+            stats.record(done[i] as Number, goal(), lengths[i] as Number);
+            focusSec += lengths[i] as Number;
         }
         var t = task;
         if (t != null && done.size() > 0) {
             t["pom"] = (t["pom"] as Number) + done.size();
-            t["foc"] = (t["foc"] as Number) + done.size() * PomoEngine.duration(PomoEngine.FOCUS, settings);
+            t["foc"] = (t["foc"] as Number) + focusSec;
             t["last"] = nowSec();
             saveTask();
         }
@@ -141,8 +144,9 @@ class PomoController {
         return state["cyc"] as Number;
     }
 
+    // Full length of the phase in progress (it keeps the one it started with when a setting changes).
     function total() as Number {
-        return PomoEngine.duration(phase(), settings);
+        return PomoEngine.length(state, settings);
     }
 
     function remaining() as Number {
@@ -165,8 +169,7 @@ class PomoController {
             state["rdy"] = false;
         } else {
             if (phase() == PomoEngine.IDLE) {
-                state["ph"] = PomoEngine.FOCUS;
-                state["rem"] = total();
+                PomoEngine.begin(state, settings, PomoEngine.FOCUS, nowSec(), false);
             }
             state["end"] = nowSec() + (state["rem"] as Number);
             state["run"] = true;
@@ -188,31 +191,52 @@ class PomoController {
         }
     }
 
-    function restartSession() as Void {
-        // Focus time already spent on the task still counts.
-        var t = task;
-        var partial = partialFocus();
-        if (t != null && partial > 0) {
-            t["foc"] = (t["foc"] as Number) + partial;
-            t["int"] = true;
-            t["last"] = nowSec();
-            saveTask();
+    // "Break now": the focus in progress ends early and a short break starts. Its time counts on the task
+    // and in the statistics' focus time, but not as a pomodoro.
+    function breakNow() as Void {
+        if (phase() != PomoEngine.FOCUS || (state["rdy"] as Boolean)) {
+            return;
         }
+        cutShort(true);
+        PomoEngine.breakNow(state, settings, nowSec());
+        buzz(60);
+        saveState();
+    }
+
+    function restartSession() as Void {
+        cutShort(true); // focus time already spent still counts
         if (phase() != PomoEngine.IDLE) {
-            state["run"] = false;
-            state["rdy"] = true;
-            state["rem"] = total();
+            PomoEngine.begin(state, settings, phase(), nowSec(), false);
             saveState();
         }
     }
 
     function stopAll() as Void {
+        cutShort(false); // the task (if any) has its time already: finishTask counts it
         state["ph"] = PomoEngine.IDLE;
         state["run"] = false;
         state["rdy"] = true;
         state["rem"] = 0;
         state["cyc"] = 0;
+        state["len"] = 0;
         saveState();
+    }
+
+    // The focus in progress is cut short: its seconds go to the day's focus time and, with `toTask`, to the
+    // task as an interrupted pomodoro.
+    private function cutShort(toTask as Boolean) as Void {
+        var partial = partialFocus();
+        if (partial <= 0) {
+            return;
+        }
+        stats.recordPartial(nowSec(), partial);
+        var t = task;
+        if (toTask && t != null) {
+            t["foc"] = (t["foc"] as Number) + partial;
+            t["int"] = true;
+            t["last"] = nowSec();
+            saveTask();
+        }
     }
 
     function setSetting(key as String, value) as Void {
@@ -220,7 +244,7 @@ class PomoController {
         Application.Storage.setValue(PomoEngine.KEY_SETTINGS, settings);
         // A session that hasn't started yet picks up the new duration.
         if (!isRunning() && (state["rdy"] as Boolean) && phase() != PomoEngine.IDLE) {
-            state["rem"] = total();
+            PomoEngine.begin(state, settings, phase(), nowSec(), false);
             saveState();
         }
         if (key.equals("goal")) {

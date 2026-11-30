@@ -10,6 +10,8 @@ function openMainMenu(ctrl as PomoController) as Void {
     }
     if (ctrl.isBreak()) {
         menu.addItem(new WatchUi.MenuItem("Skip break", "Start focusing now", :skip, null));
+    } else if (ctrl.partialFocus() > 0) { // a focus that has started
+        menu.addItem(new WatchUi.MenuItem("Break now", "End this focus early", :breakNow, null));
     }
     if (ctrl.phase() != PomoEngine.IDLE) {
         menu.addItem(new WatchUi.MenuItem("Restart session", "Reset this timer", :restart, null));
@@ -45,6 +47,9 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
             openTaskList(_ctrl, true);
         } else if (id == :skip) {
             _ctrl.skipBreak();
+            WatchUi.popView(WatchUi.SLIDE_DOWN);
+        } else if (id == :breakNow) {
+            _ctrl.breakNow();
             WatchUi.popView(WatchUi.SLIDE_DOWN);
         } else if (id == :restart) {
             _ctrl.restartSession();

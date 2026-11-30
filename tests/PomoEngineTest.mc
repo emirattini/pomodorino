@@ -152,4 +152,37 @@ module PomoEngineTest {
             && Check.eq(logger, "break over, focus started",
                 PomoEngine.wakeMessage(PomoEngine.LONG_BREAK, focusRunningNow), "Break over. Focus started.");
     }
+
+    (:test)
+    function rollReportsEachFocusLength(logger as Logger) as Boolean {
+        var st = focusRunning(1000, 0);
+        st["len"] = 1200; // started as a 20-minute focus, the setting is now 25
+        var r = PomoEngine.roll(st, settings(true), 1000 + 1500 + 300 + 1);
+        return Check.arr(logger, "lengths", r[2] as Array, [1200, 1500])
+            && Check.eq(logger, "the break after them", st["len"], 300);
+    }
+
+    // A state saved before "len" existed (version 1.1) uses the settings.
+    (:test)
+    function lengthFallsBackToTheSettings(logger as Logger) as Boolean {
+        var st = focusRunning(1000, 0);
+        var ok = Check.eq(logger, "no len", PomoEngine.length(st, settings(false)), 1500);
+        st["len"] = 0;
+        ok = ok && Check.eq(logger, "len 0", PomoEngine.length(st, settings(false)), 1500);
+        st["len"] = 600;
+        return ok && Check.eq(logger, "len 600", PomoEngine.length(st, settings(false)), 600);
+    }
+
+    (:test)
+    function breakNowStartsAShortBreak(logger as Logger) as Boolean {
+        var st = focusRunning(5000, 3); // three done: a full fourth would bring the long break
+        PomoEngine.breakNow(st, settings(false), 4000);
+        var ok = Check.eq(logger, "phase", st["ph"], PomoEngine.SHORT_BREAK)
+            && Check.eq(logger, "running", st["run"], true)
+            && Check.eq(logger, "ends", st["end"], 4300)
+            && Check.eq(logger, "pomodoros in the set", st["cyc"], 3);
+        var brk = { "ph" => PomoEngine.LONG_BREAK, "run" => true, "end" => 9000, "rem" => 0, "rdy" => false, "cyc" => 4 };
+        PomoEngine.breakNow(brk, settings(false), 4000);
+        return ok && Check.eq(logger, "not in a break", brk["end"], 9000);
+    }
 }

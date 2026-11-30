@@ -11,6 +11,9 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 - **Pomodoro sessions**: focus, short break, and a long break every N pomodoros. Defaults are 25 / 5 / 15 min with a long break every 4.
 - **Runs in the background**: the timer is based on wall-clock time. You can exit the app and when a session ends the watch prompts *"Pomodoro done! Break time."*. Tap it to reopen the app. With the app open you get vibration, a tone, and the backlight instead.
 - **Daily goal**: an outer gold ring fills as you complete pomodoros. You also get a streak of consecutive goal days and a 7-day bar chart.
+- **Break now**: in the menu during a focus, ends it early and starts a short break. Focus cut short (Break now,
+  restart, stop) still counts as time: on the task, in the week's total, and as a dimmer part of the next goal
+  segment and chart bar. Only full pomodoros count toward the goal, the streak and the long break.
 - **Auto-start (optional)**: the next session starts by itself. It stops after a long break so a forgotten timer doesn't run all night.
 - **5 screen styles**: Ember, Drain, Mono, Liquid, Classic. Pick one in Settings → Style, which shows a live preview of each.
 - **Glance**: in the watch's widget list: *Pomodorino*, a progress bar in the session's color (red focus, green break, blue long break), and the task being worked on or the most urgent task of the day, with its minutes done out of the estimate (`20/50'`).
@@ -27,7 +30,7 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 | Button | Action |
 |---|---|
 | START (top right) | Start / pause / resume (button only: screen taps are ignored so a stray touch can't stop the timer) |
-| UP (or swipe down) / hold UP | Menu: choose / finish task (task mode), skip break, restart session, stop, statistics, settings, connect / disconnect Todoist, credits |
+| UP (or swipe down) / hold UP | Menu: choose / finish task (task mode), skip break / break now, restart session, stop, statistics, settings, connect / disconnect Todoist, credits |
 | DOWN (or swipe up) | Statistics (last 7 days, streak) |
 | BACK | Exit. The timer keeps running and you'll get a prompt when the session ends |
 

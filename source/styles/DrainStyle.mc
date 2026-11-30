@@ -30,6 +30,15 @@ class DrainStyle extends Style {
         if (gf > 1.0) {
             gf = 1.0;
         }
+        // Focus cut short: a dimmer stretch after the pomodoros, not past the goal.
+        var pf = f.goal > 0 ? f.part / f.goal : 0.0;
+        if (gf + pf > 1.0) {
+            pf = 1.0 - gf;
+        }
+        if (pf > 0.0) {
+            dc.setColor(Theme.GOAL_PART, Graphics.COLOR_TRANSPARENT);
+            Draw.arcCw(dc, cx, cy, rG, 90 - 360 * gf, 360 * pf);
+        }
         if (gf > 0.0) {
             dc.setColor(Theme.GOAL, Graphics.COLOR_TRANSPARENT);
             Draw.arcCw(dc, cx, cy, rG, 90, 360 * gf);
