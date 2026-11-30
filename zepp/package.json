@@ -1,0 +1,15 @@
+{
+  "name": "pomodorino-zepp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pomodorino for Amazfit watches (Zepp OS)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "^4.0.0",
+    "@zeppos/zeus-cli": "^1.10.3",
+    "@zeppos/zml": "^0.0.43"
+  }
+}

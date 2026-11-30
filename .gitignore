@@ -17,3 +17,5 @@ docs/screenshots/
 # Credentials kept by hand, never committed
 cloudflare-token.txt
 *.token
+zepp/node_modules/
+zepp/dist/

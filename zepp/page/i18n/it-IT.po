@@ -1,0 +1,301 @@
+# Made by tools/zepp_i18n.py from the Garmin app's strings (ita). Don't edit by hand.
+
+msgid "ActionStart"
+msgstr "Avvia"
+
+msgid "Actual"
+msgstr "EFFETTIVO"
+
+msgid "ActualNoEstimate"
+msgstr "EFFETTIVO · SENZA STIMA"
+
+msgid "ApiKeyTitle"
+msgstr "Chiave API del tuo server (facoltativa)"
+
+msgid "AppName"
+msgstr "Pomodorino"
+
+msgid "AutoStart"
+msgstr "Avvio automatico"
+
+msgid "AutoStartSub"
+msgstr "La sessione dopo parte da sola"
+
+msgid "BackCancel"
+msgstr "BACK annulla"
+
+msgid "BackNoTask"
+msgstr "BACK senza attività"
+
+msgid "BreakNow"
+msgstr "Pausa ora"
+
+msgid "BreakNowSub"
+msgstr "Chiudi prima questo focus"
+
+msgid "CheckPhone"
+msgstr "Guarda il telefono"
+
+msgid "ChooseTask"
+msgstr "Scegli attività"
+
+msgid "CodeExpired"
+msgstr "Il codice è scaduto"
+
+msgid "CompleteTask"
+msgstr "Completa attività"
+
+msgid "Connect"
+msgstr "Collega Todoist"
+
+msgid "ConnectSub"
+msgstr "Lavora alle attività di oggi"
+
+msgid "Connected"
+msgstr "Collegato"
+
+msgid "Connecting"
+msgstr "Connessione…"
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "ContinueLater"
+msgstr "Continua dopo"
+
+msgid "Credits"
+msgstr "Crediti"
+
+msgid "DailyGoal"
+msgstr "Obiettivo giornaliero"
+
+msgid "DayStreakMany"
+msgstr "$1$ giorni di fila"
+
+msgid "DayStreakOne"
+msgstr "$1$ giorno di fila"
+
+msgid "Disconnect"
+msgstr "Scollega Todoist"
+
+msgid "DisconnectAsk"
+msgstr "Scollegare Todoist?"
+
+msgid "DoneMin"
+msgstr "$1$ fatti"
+
+msgid "ErrAuth"
+msgstr "Ricollega Todoist"
+
+msgid "ErrCode"
+msgstr "Errore $1$"
+
+msgid "ErrPhone"
+msgstr "Telefono non collegato"
+
+msgid "ErrService"
+msgstr "Errore del servizio attività"
+
+msgid "ErrTimeout"
+msgstr "Il server non risponde"
+
+msgid "Est"
+msgstr "stima $1$"
+
+msgid "Estimated"
+msgstr "STIMA"
+
+msgid "FinishTask"
+msgstr "Termina attività"
+
+msgid "Focus"
+msgstr "Focus"
+
+msgid "GlanceNoTasksLeft"
+msgstr "Nessuna attività rimasta oggi"
+
+msgid "GlanceOpenToLoad"
+msgstr "Apri per caricare le attività di oggi"
+
+msgid "GlanceReady"
+msgstr "Inizia un pomodoro"
+
+msgid "GoalOfToday"
+msgstr "$1$ di $2$ oggi"
+
+msgid "GoalToday"
+msgstr "$1$ / $2$ oggi"
+
+msgid "Last7Days"
+msgstr "ULTIMI 7 GIORNI"
+
+msgid "LoadingTasks"
+msgstr "Carico le attività…"
+
+msgid "LoadingToday"
+msgstr "Carico le attività di oggi"
+
+msgid "LongBreak"
+msgstr "Pausa lunga"
+
+msgid "LongEvery"
+msgstr "Pausa lunga ogni"
+
+msgid "NoTask"
+msgstr "Nessuna attività"
+
+msgid "NoTasks"
+msgstr "Nessuna attività"
+
+msgid "NoTasksToday"
+msgstr "Nessuna attività oggi"
+
+msgid "NotConnected"
+msgstr "Non collegato"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "OnEstimate"
+msgstr "Come da stima"
+
+msgid "Over"
+msgstr "+$1$ in più"
+
+msgid "PairHint1"
+msgstr "Apri la notifica e"
+
+msgid "PairHint2"
+msgstr "accedi a Todoist"
+
+msgid "Paused"
+msgstr "In pausa"
+
+msgid "PickerSave"
+msgstr "START per salvare"
+
+msgid "PlainPomodoro"
+msgstr "Pomodoro semplice"
+
+msgid "PomodoroMany"
+msgstr "$1$ pomodori"
+
+msgid "PomodoroOne"
+msgstr "$1$ pomodoro"
+
+msgid "Refresh"
+msgstr "Aggiorna"
+
+msgid "Restart"
+msgstr "Ricomincia sessione"
+
+msgid "RestartSub"
+msgstr "Azzera questo timer"
+
+msgid "ServerUrlPrompt"
+msgstr "https://pomodorino.example.workers.dev"
+
+msgid "ServerUrlTitle"
+msgstr "URL del tuo server (facoltativo)"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "ShortBreak"
+msgstr "Pausa breve"
+
+msgid "SkipBreak"
+msgstr "Salta la pausa"
+
+msgid "SkipBreakSub"
+msgstr "Concentrati subito"
+
+msgid "SoFar"
+msgstr "$1$ finora"
+
+msgid "StartRetry"
+msgstr "START riprova"
+
+msgid "StartSendAgain"
+msgstr "START invia di nuovo"
+
+msgid "StartTryAgain"
+msgstr "START riprova"
+
+msgid "Statistics"
+msgstr "Statistiche"
+
+msgid "StatusEnds"
+msgstr "fine $1$"
+
+msgid "StatusPaused"
+msgstr "in pausa"
+
+msgid "StatusPressStart"
+msgstr "premi start"
+
+msgid "StatusTapStart"
+msgstr "tocca per iniziare"
+
+msgid "StatusUntil"
+msgstr "fino alle $1$"
+
+msgid "StillWorkingOn"
+msgstr "CONTINUI CON"
+
+msgid "Stop"
+msgstr "Ferma"
+
+msgid "StopSub"
+msgstr "Termina la serie"
+
+msgid "StreakMany"
+msgstr "Serie di $1$ giorni"
+
+msgid "StreakOne"
+msgstr "Serie di $1$ giorno"
+
+msgid "Style"
+msgstr "Stile"
+
+msgid "ThisSession"
+msgstr "Questa sessione $1$ · $2$"
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "Under"
+msgstr "$1$ in meno"
+
+msgid "UnitMin"
+msgstr "min"
+
+msgid "UnitPomodoros"
+msgstr "pomodori"
+
+msgid "Unsent"
+msgstr "$1$ da inviare"
+
+msgid "WakeBreakStarted"
+msgstr "Pomodoro finito! Pausa iniziata."
+
+msgid "WakeBreakWaits"
+msgstr "Pomodoro finito! Ora di una pausa."
+
+msgid "WakeFocusStarted"
+msgstr "Pausa finita. Focus iniziato."
+
+msgid "WakeFocusWaits"
+msgstr "Pausa finita. Si torna al focus?"
+
+msgid "WakeLongStarted"
+msgstr "Pomodoro finito! Pausa lunga iniziata."
+
+msgid "WakeLongWaits"
+msgstr "Pomodoro finito! Ora della pausa lunga."
+
+msgid "WeekTotal"
+msgstr "$1$ in 7 giorni · $2$h $3$m"
+
+msgid "Weekdays"
+msgstr "DLMMGVS"

@@ -27,7 +27,7 @@ use them as they are. Every other platform needs its own watch app.
 | 3 | After approval: watch reviews and issues | the first users tell you what to do next | ongoing |
 | 4 | Translations (done: Italian, French, German, Spanish) | in the next release, 1.2 | |
 | 5 | A second task app (TickTick or Microsoft To Do) | the server is built for it (`TaskProvider`); widens who can use it | a few days each |
-| 6 | A second watch platform: Wear OS | the biggest open smartwatch platform; the server is reused unchanged | weeks (new app) |
+| 6 | A second watch platform: **Amazfit (Zepp OS), started** (`zepp/`), then maybe Wear OS | more users; the server is reused | weeks (new app) |
 | – | Phone app, Apple Watch, other sport watch brands | see below: not worth it yet, or not possible | |
 
 ---
@@ -104,7 +104,7 @@ language. Only the server, the API and the design carry over.
 |---|---|---|---|
 | **Wear OS** (Pixel Watch, Galaxy Watch, OnePlus, TicWatch) | yes, Google Play | Kotlin, Compose for Wear OS | **next platform**: biggest open one; tiles work like glances; it can open a link on the phone, so the pairing flow works as it is |
 | **Apple Watch** | yes, App Store | Swift, SwiftUI | later: needs a Mac and the $99/year developer program, usually with an iPhone companion app |
-| **Amazfit (Zepp OS)** | yes, Zepp store | JavaScript | maybe: cheap, long battery life, similar audience to Garmin; a smaller market |
+| **Amazfit (Zepp OS)** | yes, Zepp store | JavaScript | **started** in `zepp/` (0.1: the timer, statistics, languages; next: Todoist, styles). Zepp OS has its own built-in Pomodoro app, so tasks and styles are what sets this one apart |
 | **Huawei (HarmonyOS)** | yes, AppGallery | ArkTS | not now: mostly regional |
 | **Fitbit** | platform winding down in favour of Wear OS | | no |
 | **Polar, Coros, Suunto** | no general on-watch apps (Suunto's SuuntoPlus is limited to workouts) | | not possible |
