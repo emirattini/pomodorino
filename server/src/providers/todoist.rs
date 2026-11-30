@@ -4,7 +4,7 @@
 //!   most urgent first (API priority 4 = "P1" in the app), otherwise in Todoist's order
 //! - Estimate: the task's `duration` field (Pro plan), when its unit is "minute"; otherwise a tag
 //!   like `~50m` in the title or description (see `estimate.rs`)
-//! - Log time: POST /comments { task_id, content }  (Todoist has no time tracking: total kept in KV)
+//! - Log time: POST /comments { task_id, content }  (Todoist has no time tracking: total kept in the `spent` table)
 //! - Complete: POST /tasks/{id}/close               -> 204
 
 use std::cmp::Reverse;

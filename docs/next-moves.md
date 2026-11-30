@@ -43,8 +43,7 @@ midnight UTC. The uptime check already notices that. What's missing is seeing *w
 - **Notifications** (dashboard → Notifications): check that the Workers weekly summary is on; it shows the
   request trend before it gets close to the limit.
 - **D1:** Cloudflare emails when a free database reaches its daily limits; nothing to set.
-- **Cleanup:** delete the old, unused KV namespace (`npx wrangler kv namespace list`, then
-  `npx wrangler kv namespace delete --namespace-id <id>`).
+- **Cleanup:** done: the old KV namespace from before D1 is deleted.
 
 ## 2. Unit tests on the watch
 

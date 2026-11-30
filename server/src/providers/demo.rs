@@ -44,7 +44,7 @@ impl TaskProvider for Demo {
         _session: &Session,
     ) -> Result<Option<u32>, ProviderError> {
         if TASKS.iter().any(|(id, ..)| *id == task_id) {
-            Ok(None) // the server keeps the total in KV
+            Ok(None) // the server keeps the total in its `spent` table
         } else {
             Err(ProviderError::NotFound)
         }

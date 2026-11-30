@@ -16,15 +16,16 @@ use crate::model::{Session, Task};
 // to be `Send`. The Workers runtime is single-threaded, so we never need `Send`.
 #[allow(async_fn_in_trait)]
 pub trait TaskProvider {
-    /// Short name, used in `/v1/ping` and in KV keys.
+    /// Short name, used in `/v1/ping` and stored in the `provider` column of `users`.
     fn name(&self) -> &'static str;
 
     /// Today's tasks in the provider's own order. `spent_min` is `None` unless the provider tracks
-    /// time itself; the server fills it from KV otherwise.
+    /// time itself; the server fills it from its `spent` table otherwise.
     async fn list_today(&self) -> Result<Vec<Task>, ProviderError>;
 
     /// Records a finished session on the task. Returns the provider's own total of minutes spent
-    /// (`Some`) or `None` when the provider doesn't track time (the server keeps the total in KV).
+    /// (`Some`) or `None` when the provider doesn't track time (the server keeps the total in its
+    /// `spent` table).
     async fn log_session(
         &self,
         task_id: &str,
