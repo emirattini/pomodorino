@@ -1,5 +1,129 @@
+<!--
+    Every text the watch shows, in English. The translations are in resources-ita/, resources-fre/,
+    resources-deu/ and resources-spa/ (same ids); a missing id falls back to this file.
+    $1$, $2$... are filled in by the code (Tr.f). Strings written in capitals are only ever shown in capitals.
+    The code upper-cases or lower-cases some of the others (phase names, status lines) for the styles that
+    want it. The custom fonts have the letters of these five languages only (tools/build_fonts.sh):
+    a new language with other letters needs them added there.
+    scope: "background" strings are also loaded by the background timer, "glance" ones by the glance.
+-->
 <strings>
     <string id="AppName">Pomodorino</string>
+
+    <!-- Phone notification when a phase ends while the app is closed -->
+    <string id="WakeBreakWaits" scope="background">Pomodoro done! Break time.</string>
+    <string id="WakeBreakStarted" scope="background">Pomodoro done! Break started.</string>
+    <string id="WakeLongWaits" scope="background">Pomodoro done! Long break time.</string>
+    <string id="WakeLongStarted" scope="background">Pomodoro done! Long break started.</string>
+    <string id="WakeFocusWaits" scope="background">Break over. Ready to focus?</string>
+    <string id="WakeFocusStarted" scope="background">Break over. Focus started.</string>
+
+    <!-- Phases: menus, glance and the timer screens (some styles show them in capitals) -->
+    <string id="Focus" scope="glance">Focus</string>
+    <string id="ShortBreak" scope="glance">Short break</string>
+    <string id="LongBreak" scope="glance">Long break</string>
+
+    <!-- Glance -->
+    <string id="GlanceOpenToLoad" scope="glance">Open to load today's tasks</string>
+    <string id="GlanceNoTasksLeft" scope="glance">No tasks left today</string>
+    <string id="GlanceReady" scope="glance">Ready to focus</string>
+
+    <!-- Timer screens. $1$ is a clock time. -->
+    <string id="StatusUntil">until $1$</string>
+    <string id="StatusEnds">ends $1$</string>
+    <string id="StatusPaused">paused</string>
+    <string id="StatusPressStart">press start</string>
+    <string id="Paused">Paused</string>
+    <string id="GoalToday">$1$ / $2$ today</string>
+    <string id="GoalOfToday">$1$ of $2$ today</string>
+    <string id="DayStreakOne">$1$ day streak</string>
+    <string id="DayStreakMany">$1$ day streak</string>
+
+    <!-- Main menu -->
+    <string id="FinishTask">Finish task</string>
+    <string id="ChooseTask">Choose task</string>
+    <string id="SkipBreak">Skip break</string>
+    <string id="SkipBreakSub">Start focusing now</string>
+    <string id="BreakNow">Break now</string>
+    <string id="BreakNowSub">End this focus early</string>
+    <string id="Restart">Restart session</string>
+    <string id="RestartSub">Reset this timer</string>
+    <string id="Stop">Stop</string>
+    <string id="StopSub">End the set</string>
+    <string id="Statistics">Statistics</string>
+    <string id="Settings">Settings</string>
+    <string id="Connect">Connect Todoist</string>
+    <string id="ConnectSub">Work on today's tasks</string>
+    <string id="Disconnect">Disconnect Todoist</string>
+    <string id="DisconnectAsk">Disconnect Todoist?</string>
+    <string id="Credits">Credits</string>
+
+    <!-- Settings -->
+    <string id="Style">Style</string>
+    <string id="LongEvery">Long break every</string>
+    <string id="DailyGoal">Daily goal</string>
+    <string id="AutoStart">Auto-start</string>
+    <string id="AutoStartSub">Next session starts itself</string>
+    <string id="UnitMin">min</string>
+    <string id="UnitPomodoros">pomodoros</string>
+    <string id="PickerSave">START to save</string>
+
+    <!-- Statistics. WeekTotal: $1$ pomodoros, $2$ hours, $3$ minutes. -->
+    <string id="Last7Days">LAST 7 DAYS</string>
+    <string id="StreakOne">Streak $1$ day</string>
+    <string id="StreakMany">Streak $1$ days</string>
+    <string id="WeekTotal">$1$ in 7 days · $2$h $3$m</string>
+
+    <!-- Connecting Todoist -->
+    <string id="Connecting">Connecting…</string>
+    <string id="CheckPhone">Check your phone</string>
+    <string id="PairHint1">Open the notification and</string>
+    <string id="PairHint2">log in to Todoist</string>
+    <string id="StartSendAgain">START send again</string>
+    <string id="BackCancel">BACK cancel</string>
+    <string id="Connected">Connected</string>
+    <string id="LoadingToday">Loading today's tasks</string>
+    <string id="NotConnected">Not connected</string>
+    <string id="StartTryAgain">START try again</string>
+    <string id="CodeExpired">The code expired</string>
+
+    <!-- Errors from the server or the phone -->
+    <string id="ErrPhone">Phone not connected</string>
+    <string id="ErrAuth">Connect Todoist again</string>
+    <string id="ErrTimeout">Server timed out</string>
+    <string id="ErrService">Task service error</string>
+    <string id="ErrCode">Error $1$</string>
+
+    <!-- Tasks. $1$ is a duration like 25' or 1h 05'. -->
+    <string id="Today">Today</string>
+    <string id="Offline">Offline</string>
+    <string id="LoadingTasks">Loading tasks…</string>
+    <string id="NoTasks">No tasks</string>
+    <string id="StartRetry">START retry</string>
+    <string id="BackNoTask">BACK no task</string>
+    <string id="NoTasksToday">No tasks today</string>
+    <string id="Unsent">$1$ unsent</string>
+    <string id="NoTask">No task</string>
+    <string id="PlainPomodoro">Plain pomodoro</string>
+    <string id="Refresh">Refresh</string>
+    <string id="Est">est $1$</string>
+    <string id="DoneMin">$1$ done</string>
+    <string id="Estimated">ESTIMATED</string>
+    <string id="Actual">ACTUAL</string>
+    <string id="ActualNoEstimate">ACTUAL · NO ESTIMATE</string>
+    <string id="OnEstimate">On estimate</string>
+    <string id="Over">+$1$ over</string>
+    <string id="Under">$1$ under</string>
+    <string id="ThisSession">This session $1$ · $2$</string>
+    <string id="PomodoroOne">$1$ pomodoro</string>
+    <string id="PomodoroMany">$1$ pomodoros</string>
+    <string id="CompleteTask">Complete task</string>
+    <string id="ContinueLater">Continue later</string>
+    <string id="StillWorkingOn">STILL WORKING ON</string>
+    <string id="SoFar">$1$ so far</string>
+    <string id="Continue">Continue</string>
+
+    <!-- Phone settings (Garmin Connect app) -->
     <string id="ServerUrlTitle">Own server URL (optional)</string>
     <string id="ServerUrlPrompt">https://pomodorino.example.workers.dev</string>
     <string id="ApiKeyTitle">Own server API key (optional)</string>

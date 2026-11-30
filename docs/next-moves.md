@@ -25,7 +25,7 @@ use them as they are. Every other platform needs its own watch app.
 | 1 | Monitoring on Cloudflare | strangers will depend on the server as soon as the store approves the app | an hour |
 | 2 | Unit tests on the watch (started) | 45 watches and a timer that runs in the background: the logic must not regress | as you go |
 | 3 | After approval: watch reviews and issues | the first users tell you what to do next | ongoing |
-| 4 | Italian translation | one strings file | an evening |
+| 4 | Translations (done: Italian, French, German, Spanish) | in the next release, 1.2 | |
 | 5 | A second task app (TickTick or Microsoft To Do) | the server is built for it (`TaskProvider`); widens who can use it | a few days each |
 | 6 | A second watch platform: Wear OS | the biggest open smartwatch platform; the server is reused unchanged | weeks (new app) |
 | – | Phone app, Apple Watch, other sport watch brands | see below: not worth it yet, or not possible | |
@@ -47,7 +47,7 @@ midnight UTC. The uptime check already notices that. What's missing is seeing *w
 
 ## 2. Unit tests on the watch
 
-**Started:** `./build.sh test` runs 43 tests in the simulator (`tests/`): the session engine (`PomoEngine`),
+**Started:** `./build.sh test` runs 55 tests in the simulator (`tests/`): the session engine (`PomoEngine`),
 the controller (`PomoController`: buttons, settings, what a task session sends, a task across days, with a
 clock the test sets), the statistics and streak (`Stats`), the offline queue and cached list (`TaskSync`).
 Next: add a test with every bug fix. Running them in CI would need the SDK there (see below).
@@ -66,10 +66,12 @@ stays manual either way.
   buttons are missing), MIP screens with 64 colors, monochrome Instinct, rectangular screens. Test each in
   the simulator (149 device profiles are installed) before adding it to `manifest.xml`.
 
-## 4. Italian translation
+## 4. Translations
 
-The strings are in one file (`resources/strings/strings.xml`); add `resources-ita/strings/strings.xml`.
-Connect IQ picks it by the watch's language.
+**Done** for 1.2: Italian, French, German and Spanish (`resources-ita/`, `-fre/`, `-deu/`, `-spa/`), with the
+accented letters added to the styles' fonts; checked in all five styles on 390 and 240 px screens. Still in
+English: the credits screen and the server's pages (connect, privacy). Before the release, have a native
+speaker read each file. The store listing could be translated too (`docs/store/`).
 
 ## 5. Other task apps
 

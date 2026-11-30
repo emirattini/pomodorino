@@ -42,9 +42,9 @@ class MonoStyle extends Style {
 
         // "// focus_" with a cursor that blinks every second (a space keeps the width).
         var cursor = (f.running && f.tick % 2 == 0) ? "_" : " ";
-        Draw.text(dc, cx, cy - (60 * s).toNumber(), _label, "// " + Theme.phaseName(f.phase).toLower() + cursor, col);
+        Draw.text(dc, cx, cy - (60 * s).toNumber(), _label, "// " + Theme.phaseTitle(f.phase).toLower() + cursor, col);
         Draw.text(dc, cx, cy, _timer, Theme.formatTime(f.rem), f.running || f.phase == PomoEngine.IDLE ? Graphics.COLOR_WHITE : Theme.DIM);
-        var status = f.running ? "ends " + Theme.clockText(f.end) : (f.paused ? "paused" : "press start");
+        var status = Theme.statusText(f, Rez.Strings.StatusEnds).toLower();
         var below = Draw.statusLine(dc, cx, cy + (44 * s).toNumber(), cx - (50 * s).toNumber(), _label, status, Theme.DIM, f);
 
         // Daily goal as squares (two rows of 15 for big goals).

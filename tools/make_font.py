@@ -5,9 +5,11 @@ Digits get a fixed advance so a countdown doesn't jitter. The line height is
 trimmed to the tallest/lowest glyph in the set, so VCENTER centers the text.
 
 Usage:
-  make_font.py FONT.ttf OUT_BASENAME (--digit PX | --em PX) [--var WEIGHT] [--chars STR]
+  make_font.py FONT.ttf OUT_BASENAME (--digit PX | --em PX) [--var WEIGHT] [--chars STR] [--extra STR]
   --digit: size so the "0" glyph is PX tall   --em: font size in PX
   --var:   named instance of a variable font (e.g. Light, ExtraLight)
+  --extra: more characters (accented letters) that don't move the text already laid out: the line grows
+           by the same amount above and below to fit them, so its center stays where it was
 """
 import argparse
 from PIL import Image, ImageDraw, ImageFont
@@ -20,6 +22,7 @@ g.add_argument("--digit", type=int)
 g.add_argument("--em", type=int)
 ap.add_argument("--var")
 ap.add_argument("--chars", default="0123456789:")
+ap.add_argument("--extra", default="")
 a = ap.parse_args()
 
 
@@ -40,12 +43,18 @@ if a.digit:
         size = max(4, round(size * a.digit / h))
 font = load(size)
 
-chars = list(dict.fromkeys(a.chars))       # unique, keep order
+chars = list(dict.fromkeys(a.chars + a.extra))  # unique, keep order
 boxes = {ch: font.getbbox(ch) for ch in chars}
-inked = [b for ch, b in boxes.items() if ch != " "]
+inked = [b for ch, b in boxes.items() if ch != " " and ch in a.chars]
 top = min(b[1] for b in inked)
 bottom = max(b[3] for b in inked)
 pad = max(1, (bottom - top) // 20)
+# The extra glyphs get room by growing the line by the same amount above and below: VCENTER centers the
+# line, so the plain glyphs stay exactly where they were. (Glyphs above the line, with a negative yoffset,
+# get clipped on the watch.)
+every = [b for ch, b in boxes.items() if ch != " "]
+grow = max(0, top - min(b[1] for b in every), max(b[3] for b in every) - bottom)
+top, bottom = top - grow, bottom + grow
 line_h = bottom - top + 2 * pad
 digit_adv = max(font.getlength(d) for d in "0123456789")
 

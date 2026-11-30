@@ -97,7 +97,7 @@ class PairView extends WatchUi.View {
             return;
         }
         if (Time.now().value() - _startedAt > TIMEOUT_SEC) {
-            fail("The code expired");
+            fail(Tr.s(Rez.Strings.CodeExpired));
             return;
         }
         Communications.makeWebRequest(TaskSync.baseUrl() + "/v1/pair/status", null, {
@@ -119,7 +119,7 @@ class PairView extends WatchUi.View {
             return;
         }
         if (code == 404) {
-            fail("The code expired");
+            fail(Tr.s(Rez.Strings.CodeExpired));
             return;
         }
         // Not yet, or the phone is briefly out of reach: ask again in a moment.
@@ -145,22 +145,22 @@ class PairView extends WatchUi.View {
         var h = dc.getHeight();
         var cx = w / 2;
         if (_state == STARTING) {
-            Draw.text(dc, cx, h / 2, Graphics.FONT_SMALL, "Connecting…", Graphics.COLOR_WHITE);
+            Draw.textFit(dc, cx, h / 2, Graphics.FONT_SMALL, Tr.s(Rez.Strings.Connecting), Graphics.COLOR_WHITE, 0);
         } else if (_state == WAITING) {
-            Draw.text(dc, cx, (h * 0.24).toNumber(), Graphics.FONT_SMALL, "Check your phone", Graphics.COLOR_WHITE);
-            Draw.text(dc, cx, (h * 0.36).toNumber(), Graphics.FONT_XTINY, "Open the notification and", Theme.DIM);
-            Draw.text(dc, cx, (h * 0.44).toNumber(), Graphics.FONT_XTINY, "log in to Todoist", Theme.DIM);
+            Draw.textFit(dc, cx, (h * 0.24).toNumber(), Graphics.FONT_SMALL, Tr.s(Rez.Strings.CheckPhone), Graphics.COLOR_WHITE, 0);
+            Draw.textFit(dc, cx, (h * 0.36).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.PairHint1), Theme.DIM, 0);
+            Draw.textFit(dc, cx, (h * 0.44).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.PairHint2), Theme.DIM, 0);
             Draw.text(dc, cx, (h * 0.58).toNumber(), Graphics.FONT_MEDIUM, _code, Theme.GOAL);
-            Draw.text(dc, cx, (h * 0.72).toNumber(), Graphics.FONT_XTINY, "START send again", Theme.DIM);
-            Draw.text(dc, cx, (h * 0.80).toNumber(), Graphics.FONT_XTINY, "BACK cancel", Theme.DIM);
+            Draw.textFit(dc, cx, (h * 0.72).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.StartSendAgain), Theme.DIM, 0);
+            Draw.textFit(dc, cx, (h * 0.80).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.BackCancel), Theme.DIM, 0);
         } else if (_state == CONNECTED) {
-            Draw.text(dc, cx, (h * 0.45).toNumber(), Graphics.FONT_SMALL, "Connected", Theme.SHORT);
-            Draw.text(dc, cx, (h * 0.56).toNumber(), Graphics.FONT_XTINY, "Loading today's tasks", Theme.DIM);
+            Draw.textFit(dc, cx, (h * 0.45).toNumber(), Graphics.FONT_SMALL, Tr.s(Rez.Strings.Connected), Theme.SHORT, 0);
+            Draw.textFit(dc, cx, (h * 0.56).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.LoadingToday), Theme.DIM, 0);
         } else {
-            Draw.text(dc, cx, (h * 0.40).toNumber(), Graphics.FONT_SMALL, "Not connected", Graphics.COLOR_WHITE);
-            Draw.text(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, _message, Theme.FOCUS);
-            Draw.text(dc, cx, (h * 0.68).toNumber(), Graphics.FONT_XTINY, "START try again", Theme.DIM);
-            Draw.text(dc, cx, (h * 0.76).toNumber(), Graphics.FONT_XTINY, "BACK cancel", Theme.DIM);
+            Draw.textFit(dc, cx, (h * 0.40).toNumber(), Graphics.FONT_SMALL, Tr.s(Rez.Strings.NotConnected), Graphics.COLOR_WHITE, 0);
+            Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, _message, Theme.FOCUS, 0);
+            Draw.textFit(dc, cx, (h * 0.68).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.StartTryAgain), Theme.DIM, 0);
+            Draw.textFit(dc, cx, (h * 0.76).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.BackCancel), Theme.DIM, 0);
         }
     }
 }

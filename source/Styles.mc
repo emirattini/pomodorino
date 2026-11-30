@@ -172,6 +172,13 @@ module Draw {
         dc.drawText(x, y, font, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
+    // Like text(), shortened with "…" if wider than the round screen at that height (`maxW` instead when > 0).
+    // For lines whose length depends on the language.
+    function textFit(dc as Dc, x as Numeric, y as Number, font, s as String, color as Number, maxW as Number) as Void {
+        var w = maxW > 0 ? maxW : chord(dc, y, dc.getWidth() / 2);
+        text(dc, x, y, font, fit(dc, font, s, w), color);
+    }
+
     // The status line, replaced by the task's title while a task session runs (unless paused).
     // The title uses the system font (the styles' own fonts only have the letters their labels need)
     // and wraps onto a second line below `y` when it's too long for one. `r` is the radius of the free
@@ -273,10 +280,10 @@ module Draw {
     }
 
     function todayText(f as Frame) as String {
-        var s = f.today.toString() + " / " + f.goal + " TODAY";
+        var s = Tr.f(Rez.Strings.GoalToday, [f.today, f.goal]);
         if (f.streak > 0) {
-            s += "  ·  " + f.streak + " DAY STREAK";
+            s += "  ·  " + Tr.n(f.streak, Rez.Strings.DayStreakOne, Rez.Strings.DayStreakMany);
         }
-        return s;
+        return s.toUpper();
     }
 }

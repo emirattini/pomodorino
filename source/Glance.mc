@@ -151,21 +151,22 @@ class PomoGlanceView extends WatchUi.GlanceView {
         }
         // A session without a task: name the phase rather than suggest a task that isn't being done.
         if (session != IDLE) {
-            return [session == SHORT_BREAK ? "Short break" : (session == LONG_BREAK ? "Long break" : "Focus"), false, null, null];
+            var name = session == SHORT_BREAK ? Rez.Strings.ShortBreak : (session == LONG_BREAK ? Rez.Strings.LongBreak : Rez.Strings.Focus);
+            return [Tr.s(name), false, null, null];
         }
         var cache = Application.Storage.getValue("taskCache");
         if (cache instanceof Dictionary) {
             var tasks = cache["tasks"];
             if (cache["day"] != Time.today().value()) {
-                return ["Open to load today's tasks", false, null, null];
+                return [Tr.s(Rez.Strings.GlanceOpenToLoad), false, null, null];
             }
             if (tasks instanceof Array && tasks.size() > 0 && (tasks[0] as Dictionary)["title"] instanceof String) {
                 var top = tasks[0] as Dictionary;
                 return [top["title"], true, top["spentMin"], top["estimateMin"]];
             }
-            return ["No tasks left today", false, null, null];
+            return [Tr.s(Rez.Strings.GlanceNoTasksLeft), false, null, null];
         }
-        return ["Ready to focus", false, null, null];
+        return [Tr.s(Rez.Strings.GlanceReady), false, null, null];
     }
 
     // Session length in seconds, from the app's settings (defaults 25 / 5 / 15 minutes).

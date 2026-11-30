@@ -159,18 +159,18 @@ module TaskSync {
     // A short reason for a failed request, for the screen.
     function errorText(code as Number) as String {
         if (code == Communications.BLE_CONNECTION_UNAVAILABLE || code == Communications.BLE_HOST_TIMEOUT) {
-            return "Phone not connected";
+            return Tr.s(Rez.Strings.ErrPhone);
         }
         if (code == 401) {
-            return "Connect Todoist again";
+            return Tr.s(Rez.Strings.ErrAuth);
         }
         if (code == Communications.NETWORK_REQUEST_TIMED_OUT) {
-            return "Server timed out";
+            return Tr.s(Rez.Strings.ErrTimeout);
         }
         if (code == 502 || code == 503) {
-            return "Task service error";
+            return Tr.s(Rez.Strings.ErrService);
         }
-        return "Error " + code;
+        return Tr.f(Rez.Strings.ErrCode, [code]);
     }
 
     // ---- outgoing queue ----

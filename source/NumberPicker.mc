@@ -43,7 +43,7 @@ class NumberPickerView extends WatchUi.View {
 
         dc.setColor(Theme.DIM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, cy + (118 * s).toNumber(), Graphics.FONT_XTINY, _unit, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(cx, cy + (150 * s).toNumber(), Graphics.FONT_XTINY, "START to save", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        Draw.textFit(dc, cx, cy + (150 * s).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.PickerSave), Theme.DIM, 0);
     }
 }
 

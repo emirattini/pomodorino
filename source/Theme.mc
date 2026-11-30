@@ -24,28 +24,20 @@ module Theme {
         return FOCUS;
     }
 
+    // "FOCUS", "SHORT BREAK"... in the watch's language
     function phaseName(ph as Number) as String {
-        if (ph == PomoEngine.FOCUS) {
-            return "FOCUS";
-        }
-        if (ph == PomoEngine.SHORT_BREAK) {
-            return "SHORT BREAK";
-        }
-        if (ph == PomoEngine.LONG_BREAK) {
-            return "LONG BREAK";
-        }
-        return "POMODORINO";
+        return phaseTitle(ph).toUpper();
     }
 
     function phaseTitle(ph as Number) as String {
         if (ph == PomoEngine.FOCUS) {
-            return "Focus";
+            return Tr.s(Rez.Strings.Focus);
         }
         if (ph == PomoEngine.SHORT_BREAK) {
-            return "Short break";
+            return Tr.s(Rez.Strings.ShortBreak);
         }
         if (ph == PomoEngine.LONG_BREAK) {
-            return "Long break";
+            return Tr.s(Rez.Strings.LongBreak);
         }
         return "Pomodorino";
     }
@@ -89,9 +81,14 @@ module Theme {
 
     // "UNTIL 14:25" / "PAUSED" / "PRESS START"
     function status(f as Frame) as String {
+        return statusText(f, Rez.Strings.StatusUntil).toUpper();
+    }
+
+    // "until 14:25" / "paused" / "press start"; `running` names the string used while the timer runs.
+    function statusText(f as Frame, running as ResourceId) as String {
         if (f.running) {
-            return "UNTIL " + clockText(f.end);
+            return Tr.f(running, [clockText(f.end)]);
         }
-        return f.paused ? "PAUSED" : "PRESS START";
+        return Tr.s(f.paused ? Rez.Strings.StatusPaused : Rez.Strings.StatusPressStart);
     }
 }

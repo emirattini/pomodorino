@@ -53,7 +53,7 @@ class TaskLoadView extends WatchUi.View {
     function onTasks(code as Number, data as Dictionary or String or Null) as Void {
         _loading = false;
         var tasks = null;
-        var title = "Today";
+        var title = Tr.s(Rez.Strings.Today);
         if (code == 200 && data instanceof Dictionary && data["tasks"] instanceof Array) {
             tasks = TaskSync.withoutQueuedCompletes(data["tasks"] as Array);
             TaskSync.saveTasks(tasks);
@@ -61,7 +61,7 @@ class TaskLoadView extends WatchUi.View {
         } else {
             _error = TaskSync.errorText(code);
             tasks = TaskSync.cachedTasks();
-            title = "Offline";
+            title = Tr.s(Rez.Strings.Offline);
         }
         if (!_visible) {
             return;
@@ -79,13 +79,13 @@ class TaskLoadView extends WatchUi.View {
         var cy = dc.getHeight() / 2;
         var err = _error;
         if (_loading || err == null) {
-            Draw.text(dc, cx, cy, Graphics.FONT_SMALL, "Loading tasks…", Graphics.COLOR_WHITE);
+            Draw.textFit(dc, cx, cy, Graphics.FONT_SMALL, Tr.s(Rez.Strings.LoadingTasks), Graphics.COLOR_WHITE, 0);
             return;
         }
-        Draw.text(dc, cx, cy - 40, Graphics.FONT_SMALL, "No tasks", Graphics.COLOR_WHITE);
-        Draw.text(dc, cx, cy, Graphics.FONT_XTINY, err, Theme.FOCUS);
-        Draw.text(dc, cx, cy + 50, Graphics.FONT_XTINY, "START retry", Theme.DIM);
-        Draw.text(dc, cx, cy + 80, Graphics.FONT_XTINY, "BACK no task", Theme.DIM);
+        Draw.textFit(dc, cx, cy - 40, Graphics.FONT_SMALL, Tr.s(Rez.Strings.NoTasks), Graphics.COLOR_WHITE, 0);
+        Draw.textFit(dc, cx, cy, Graphics.FONT_XTINY, err, Theme.FOCUS, 0);
+        Draw.textFit(dc, cx, cy + 50, Graphics.FONT_XTINY, Tr.s(Rez.Strings.StartRetry), Theme.DIM, 0);
+        Draw.textFit(dc, cx, cy + 80, Graphics.FONT_XTINY, Tr.s(Rez.Strings.BackNoTask), Theme.DIM, 0);
     }
 
     function retry() as Void {
@@ -116,17 +116,17 @@ class TaskLoadDelegate extends WatchUi.BehaviorDelegate {
 function buildTaskMenu(tasks as Array, title as String) as WatchUi.Menu2 {
     var pending = TaskSync.pendingCount();
     if (tasks.size() == 0) {
-        title = "No tasks today";
+        title = Tr.s(Rez.Strings.NoTasksToday);
     } else if (pending > 0) {
-        title += " · " + pending + " unsent";
+        title += " · " + Tr.f(Rez.Strings.Unsent, [pending]);
     }
     var menu = new WatchUi.Menu2({ :title => title });
     for (var i = 0; i < tasks.size(); i++) {
         var t = tasks[i] as Dictionary;
         menu.addItem(new WatchUi.MenuItem(t["title"] as String, taskSubLabel(t), i, null));
     }
-    menu.addItem(new WatchUi.MenuItem("No task", "Plain pomodoro", :none, null));
-    menu.addItem(new WatchUi.MenuItem("Refresh", null, :refresh, null));
+    menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.NoTask), Tr.s(Rez.Strings.PlainPomodoro), :none, null));
+    menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.Refresh), null, :refresh, null));
     return menu;
 }
 
@@ -142,9 +142,9 @@ function taskSubLabel(t as Dictionary) as String? {
     if (est > 0 && spent > 0) {
         parts.add(minutesText(spent) + " / " + minutesText(est));
     } else if (est > 0) {
-        parts.add("est " + minutesText(est));
+        parts.add(Tr.f(Rez.Strings.Est, [minutesText(est)]));
     } else if (spent > 0) {
-        parts.add(minutesText(spent) + " done");
+        parts.add(Tr.f(Rez.Strings.DoneMin, [minutesText(spent)]));
     }
     if (parts.size() == 0) {
         return null;
@@ -198,7 +198,7 @@ function drawChoice(dc as Dc, cx as Number, y as Number, label as String, select
         dc.setColor(Theme.GOAL, Graphics.COLOR_TRANSPARENT);
         dc.drawRoundedRectangle(cx - hw, y - hh, 2 * hw, 2 * hh, hh);
     }
-    Draw.text(dc, cx, y, Graphics.FONT_XTINY, label, selected ? Theme.GOAL : Graphics.COLOR_LT_GRAY);
+    Draw.textFit(dc, cx, y, Graphics.FONT_XTINY, label, selected ? Theme.GOAL : Graphics.COLOR_LT_GRAY, (200 * s).toNumber());
 }
 
 // The task title on up to two lines, centred on y.
@@ -244,23 +244,23 @@ class TaskSummaryView extends WatchUi.View {
         if (t["est"] instanceof Number) {
             var est = t["est"] as Number;
             var dx = (75 * s).toNumber();
-            Draw.text(dc, cx - dx, labelY, Graphics.FONT_XTINY, "ESTIMATED", Theme.DIM);
+            Draw.text(dc, cx - dx, labelY, Graphics.FONT_XTINY, Tr.s(Rez.Strings.Estimated), Theme.DIM);
             Draw.text(dc, cx - dx, valueY, Graphics.FONT_MEDIUM, minutesText(est), Graphics.COLOR_WHITE);
-            Draw.text(dc, cx + dx, labelY, Graphics.FONT_XTINY, "ACTUAL", Theme.DIM);
+            Draw.text(dc, cx + dx, labelY, Graphics.FONT_XTINY, Tr.s(Rez.Strings.Actual), Theme.DIM);
             Draw.text(dc, cx + dx, valueY, Graphics.FONT_MEDIUM, minutesText(actual), Graphics.COLOR_WHITE);
             var diff = actual - est;
-            var line = diff == 0 ? "On estimate" : (diff > 0 ? "+" + minutesText(diff) + " over" : minutesText(-diff) + " under");
-            Draw.text(dc, cx, (h * 0.49).toNumber(), Graphics.FONT_XTINY, line, diff > 0 ? Theme.FOCUS : Theme.SHORT);
+            var line = diff == 0 ? Tr.s(Rez.Strings.OnEstimate) : Tr.f(diff > 0 ? Rez.Strings.Over : Rez.Strings.Under, [minutesText(diff.abs())]);
+            Draw.textFit(dc, cx, (h * 0.49).toNumber(), Graphics.FONT_XTINY, line, diff > 0 ? Theme.FOCUS : Theme.SHORT, 0);
         } else {
-            Draw.text(dc, cx, labelY, Graphics.FONT_XTINY, "ACTUAL · NO ESTIMATE", Theme.DIM);
+            Draw.textFit(dc, cx, labelY, Graphics.FONT_XTINY, Tr.s(Rez.Strings.ActualNoEstimate), Theme.DIM, 0);
             Draw.text(dc, cx, valueY, Graphics.FONT_MEDIUM, minutesText(actual), Graphics.COLOR_WHITE);
         }
         var pom = t["pom"] as Number;
-        Draw.text(dc, cx, (h * 0.575).toNumber(), Graphics.FONT_XTINY,
-            "This session " + minutesText(session) + " · " + pom + (pom == 1 ? " pomodoro" : " pomodoros"), Theme.DIM);
+        Draw.textFit(dc, cx, (h * 0.575).toNumber(), Graphics.FONT_XTINY,
+            Tr.f(Rez.Strings.ThisSession, [minutesText(session), Tr.n(pom, Rez.Strings.PomodoroOne, Rez.Strings.PomodoroMany)]), Theme.DIM, 0);
 
-        drawChoice(dc, cx, (h * 0.70).toNumber(), "Complete task", choice == 0);
-        drawChoice(dc, cx, (h * 0.83).toNumber(), "Continue later", choice == 1);
+        drawChoice(dc, cx, (h * 0.70).toNumber(), Tr.s(Rez.Strings.CompleteTask), choice == 0);
+        drawChoice(dc, cx, (h * 0.83).toNumber(), Tr.s(Rez.Strings.ContinueLater), choice == 1);
     }
 }
 
@@ -326,14 +326,14 @@ class StillWorkingView extends WatchUi.View {
         }
         var h = dc.getHeight();
         var cx = dc.getWidth() / 2;
-        Draw.text(dc, cx, (h * 0.22).toNumber(), Graphics.FONT_XTINY, "STILL WORKING ON", Theme.DIM);
+        Draw.textFit(dc, cx, (h * 0.22).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.StillWorkingOn), Theme.DIM, 0);
         drawTaskTitle(dc, cx, (h * 0.37).toNumber(), t["title"] as String);
         var spent = t["spent"] instanceof Number ? t["spent"] as Number : 0;
         if (spent > 0) {
-            Draw.text(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, minutesText(spent) + " so far", Theme.DIM);
+            Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, Tr.f(Rez.Strings.SoFar, [minutesText(spent)]), Theme.DIM, 0);
         }
-        drawChoice(dc, cx, (h * 0.70).toNumber(), "Continue", choice == 0);
-        drawChoice(dc, cx, (h * 0.83).toNumber(), "Finish task", choice == 1);
+        drawChoice(dc, cx, (h * 0.70).toNumber(), Tr.s(Rez.Strings.Continue), choice == 0);
+        drawChoice(dc, cx, (h * 0.83).toNumber(), Tr.s(Rez.Strings.FinishTask), choice == 1);
     }
 }
 

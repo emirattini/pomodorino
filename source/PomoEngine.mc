@@ -152,9 +152,11 @@ module PomoEngine {
     function wakeMessage(ended as Number, state as Dictionary) as String {
         var running = state["run"] as Boolean;
         if (ended == FOCUS) {
-            var brk = (state["ph"] == LONG_BREAK) ? "Long break" : "Break";
-            return running ? "Pomodoro done! " + brk + " started." : "Pomodoro done! " + brk + " time.";
+            if (state["ph"] == LONG_BREAK) {
+                return Tr.s(running ? Rez.Strings.WakeLongStarted : Rez.Strings.WakeLongWaits);
+            }
+            return Tr.s(running ? Rez.Strings.WakeBreakStarted : Rez.Strings.WakeBreakWaits);
         }
-        return running ? "Break over. Focus started." : "Break over. Ready to focus?";
+        return Tr.s(running ? Rez.Strings.WakeFocusStarted : Rez.Strings.WakeFocusWaits);
     }
 }

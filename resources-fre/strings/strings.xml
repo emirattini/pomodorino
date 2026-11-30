@@ -1,0 +1,100 @@
+<!-- French: the same ids as resources/strings/strings.xml (see the notes there). -->
+<strings>
+    <string id="AppName">Pomodorino</string>
+    <string id="WakeBreakWaits" scope="background">Pomodoro terminé ! C'est l'heure de la pause.</string>
+    <string id="WakeBreakStarted" scope="background">Pomodoro terminé ! Pause commencée.</string>
+    <string id="WakeLongWaits" scope="background">Pomodoro terminé ! C'est l'heure de la pause longue.</string>
+    <string id="WakeLongStarted" scope="background">Pomodoro terminé ! Pause longue commencée.</string>
+    <string id="WakeFocusWaits" scope="background">Pause terminée. On s'y remet ?</string>
+    <string id="WakeFocusStarted" scope="background">Pause terminée. Focus commencé.</string>
+    <string id="Focus" scope="glance">Focus</string>
+    <string id="ShortBreak" scope="glance">Pause courte</string>
+    <string id="LongBreak" scope="glance">Pause longue</string>
+    <string id="GlanceOpenToLoad" scope="glance">Ouvrir pour charger les tâches du jour</string>
+    <string id="GlanceNoTasksLeft" scope="glance">Plus de tâches aujourd'hui</string>
+    <string id="GlanceReady" scope="glance">Lancez un pomodoro</string>
+    <string id="StatusUntil">jusqu'à $1$</string>
+    <string id="StatusEnds">fin $1$</string>
+    <string id="StatusPaused">en pause</string>
+    <string id="StatusPressStart">appuyez sur start</string>
+    <string id="Paused">En pause</string>
+    <string id="GoalToday">$1$ / $2$ aujourd'hui</string>
+    <string id="GoalOfToday">$1$ sur $2$ aujourd'hui</string>
+    <string id="DayStreakOne">$1$ jour de suite</string>
+    <string id="DayStreakMany">$1$ jours de suite</string>
+    <string id="FinishTask">Terminer la tâche</string>
+    <string id="ChooseTask">Choisir une tâche</string>
+    <string id="SkipBreak">Passer la pause</string>
+    <string id="SkipBreakSub">Se concentrer maintenant</string>
+    <string id="BreakNow">Pause maintenant</string>
+    <string id="BreakNowSub">Finir ce focus plus tôt</string>
+    <string id="Restart">Recommencer la session</string>
+    <string id="RestartSub">Remettre ce minuteur à zéro</string>
+    <string id="Stop">Arrêter</string>
+    <string id="StopSub">Terminer la série</string>
+    <string id="Statistics">Statistiques</string>
+    <string id="Settings">Paramètres</string>
+    <string id="Connect">Connecter Todoist</string>
+    <string id="ConnectSub">Travailler sur les tâches du jour</string>
+    <string id="Disconnect">Déconnecter Todoist</string>
+    <string id="DisconnectAsk">Déconnecter Todoist ?</string>
+    <string id="Credits">Crédits</string>
+    <string id="Style">Style</string>
+    <string id="LongEvery">Pause longue tous les</string>
+    <string id="DailyGoal">Objectif du jour</string>
+    <string id="AutoStart">Démarrage auto</string>
+    <string id="AutoStartSub">La session suivante démarre seule</string>
+    <string id="UnitMin">min</string>
+    <string id="UnitPomodoros">pomodoros</string>
+    <string id="PickerSave">START pour valider</string>
+    <string id="Last7Days">7 DERNIERS JOURS</string>
+    <string id="StreakOne">Série de $1$ jour</string>
+    <string id="StreakMany">Série de $1$ jours</string>
+    <string id="WeekTotal">$1$ en 7 jours · $2$h$3$</string>
+    <string id="Connecting">Connexion…</string>
+    <string id="CheckPhone">Regardez votre téléphone</string>
+    <string id="PairHint1">Ouvrez la notification et</string>
+    <string id="PairHint2">connectez-vous à Todoist</string>
+    <string id="StartSendAgain">START renvoyer</string>
+    <string id="BackCancel">BACK annuler</string>
+    <string id="Connected">Connecté</string>
+    <string id="LoadingToday">Chargement des tâches du jour</string>
+    <string id="NotConnected">Non connecté</string>
+    <string id="StartTryAgain">START réessayer</string>
+    <string id="CodeExpired">Le code a expiré</string>
+    <string id="ErrPhone">Téléphone non connecté</string>
+    <string id="ErrAuth">Reconnectez Todoist</string>
+    <string id="ErrTimeout">Le serveur ne répond pas</string>
+    <string id="ErrService">Erreur du service de tâches</string>
+    <string id="ErrCode">Erreur $1$</string>
+    <string id="Today">Aujourd'hui</string>
+    <string id="Offline">Hors ligne</string>
+    <string id="LoadingTasks">Chargement des tâches…</string>
+    <string id="NoTasks">Aucune tâche</string>
+    <string id="StartRetry">START réessayer</string>
+    <string id="BackNoTask">BACK sans tâche</string>
+    <string id="NoTasksToday">Aucune tâche aujourd'hui</string>
+    <string id="Unsent">$1$ à envoyer</string>
+    <string id="NoTask">Sans tâche</string>
+    <string id="PlainPomodoro">Pomodoro simple</string>
+    <string id="Refresh">Actualiser</string>
+    <string id="Est">est. $1$</string>
+    <string id="DoneMin">$1$ effectuées</string>
+    <string id="Estimated">ESTIMÉ</string>
+    <string id="Actual">RÉEL</string>
+    <string id="ActualNoEstimate">RÉEL · SANS ESTIMATION</string>
+    <string id="OnEstimate">Comme estimé</string>
+    <string id="Over">+$1$ de plus</string>
+    <string id="Under">$1$ de moins</string>
+    <string id="ThisSession">Cette session $1$ · $2$</string>
+    <string id="PomodoroOne">$1$ pomodoro</string>
+    <string id="PomodoroMany">$1$ pomodoros</string>
+    <string id="CompleteTask">Marquer comme faite</string>
+    <string id="ContinueLater">Continuer plus tard</string>
+    <string id="StillWorkingOn">TOUJOURS SUR</string>
+    <string id="SoFar">$1$ jusqu'ici</string>
+    <string id="Continue">Continuer</string>
+    <string id="ServerUrlTitle">URL de votre serveur (facultatif)</string>
+    <string id="ServerUrlPrompt">https://pomodorino.example.workers.dev</string>
+    <string id="ApiKeyTitle">Clé API de votre serveur (facultatif)</string>
+</strings>

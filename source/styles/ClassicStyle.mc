@@ -52,15 +52,20 @@ class ClassicStyle extends Style {
 
         drawTomatoes(dc, cx, cy, s, f);
 
-        Draw.text(dc, cx, cy - (62 * s).toNumber(), _label, f.paused ? "Paused" : Theme.phaseTitle(f.phase), pcol);
+        Draw.text(dc, cx, cy - (62 * s).toNumber(), _label, f.paused ? Tr.s(Rez.Strings.Paused) : Theme.phaseTitle(f.phase), pcol);
         Draw.text(dc, cx, cy + (2 * s).toNumber(), _timer, Theme.formatTime(f.rem),
             f.running || f.phase == PomoEngine.IDLE ? CREAM : Theme.shade(CREAM, 0.55));
-        var stats = f.today.toString() + " of " + f.goal + " today";
+        var statsY = cy + (62 * s).toNumber();
+        var stats = Tr.f(Rez.Strings.GoalOfToday, [f.today, f.goal]);
         if (f.streak > 0) {
-            stats += "  ·  " + f.streak + " day streak";
+            var withStreak = stats + "  ·  " + Tr.n(f.streak, Rez.Strings.DayStreakOne, Rez.Strings.DayStreakMany);
+            // Longer languages (French, German...) would run into the ring of dots: then the streak is left out.
+            if (dc.getTextWidthInPixels(withStreak, _small) <= Draw.chord(dc, statsY, rS - (8 * s).toNumber())) {
+                stats = withStreak;
+            }
         }
-        Draw.text(dc, cx, cy + (62 * s).toNumber(), _small, stats, Theme.shade(CREAM, 0.7));
-        var status = f.running ? "until " + Theme.clockText(f.end) : (f.paused ? "" : "press start");
+        Draw.text(dc, cx, statsY, _small, stats, Theme.shade(CREAM, 0.7));
+        var status = f.paused ? "" : Theme.statusText(f, Rez.Strings.StatusUntil);
         Draw.statusLine(dc, cx, cy + (88 * s).toNumber(), cx - (55 * s).toNumber(), _small, status, Theme.shade(CREAM, 0.45), f);
     }
 

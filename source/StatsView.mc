@@ -26,8 +26,7 @@ class StatsView extends WatchUi.View {
         var goal = _ctrl.goal();
         var days = _ctrl.stats.lastDays(7, goal);
 
-        dc.setColor(Theme.DIM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy - (150 * s).toNumber(), Graphics.FONT_XTINY, "LAST 7 DAYS", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        Draw.textFit(dc, cx, cy - (150 * s).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.Last7Days), Theme.DIM, 0);
 
         // Focus cut short shows on top of each bar, in pomodoros of today's focus length.
         var focusSec = PomoEngine.duration(PomoEngine.FOCUS, _ctrl.settings);
@@ -91,14 +90,10 @@ class StatsView extends WatchUi.View {
         }
 
         var streak = _ctrl.stats.streak(goal);
-        dc.setColor(Theme.GOAL, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy + (115 * s).toNumber(), Graphics.FONT_SMALL, "Streak " + streak + (streak == 1 ? " day" : " days"),
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.setColor(Theme.DIM, Graphics.COLOR_TRANSPARENT);
+        Draw.textFit(dc, cx, cy + (115 * s).toNumber(), Graphics.FONT_SMALL, Tr.n(streak, Rez.Strings.StreakOne, Rez.Strings.StreakMany), Theme.GOAL, 0);
         var mins = _ctrl.stats.focusMinLast(7, focusSec / 60);
-        dc.drawText(cx, cy + (152 * s).toNumber(), Graphics.FONT_XTINY,
-            week.toString() + " in 7 days · " + (mins / 60) + "h " + (mins % 60).format("%02d") + "m",
-            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        Draw.textFit(dc, cx, cy + (152 * s).toNumber(), Graphics.FONT_XTINY,
+            Tr.f(Rez.Strings.WeekTotal, [week, mins / 60, (mins % 60).format("%02d")]), Theme.DIM, 0);
     }
 }
 
