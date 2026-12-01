@@ -22,7 +22,7 @@ use them as they are. Every other platform needs its own watch app.
 
 | # | Move | Why now | Size |
 |---|---|---|---|
-| 1 | Monitoring on Cloudflare (logs on; check the dashboard notifications) | strangers depend on the server now that the app is in the store | minutes left |
+| 1 | Monitoring on Cloudflare (done: logs on, uptime check) | strangers depend on the server now that the app is in the store | done |
 | 2 | Unit tests on the watch (started) | 45 watches and a timer that runs in the background: the logic must not regress | as you go |
 | 3 | Now that it's approved: watch reviews and issues | the first users tell you what to do next | ongoing |
 | 4 | Translations (done: Italian, French, German, Spanish) | in the next release, 1.2 | |
@@ -40,9 +40,10 @@ midnight UTC. The uptime check already notices that. What's missing is seeing *w
 - **Workers Logs:** done: `[observability] enabled = true` in `server/wrangler.toml`. Every request
   and every `console_log!` becomes searchable in the dashboard (Workers → pomodorino → Logs), kept for a few
   days. Included in the free plan.
-- **Notifications** (dashboard → Notifications): check that the Workers weekly summary is on; it shows the
-  request trend before it gets close to the limit.
-- **D1:** Cloudflare emails when a free database reaches its daily limits; nothing to set.
+- **Notifications:** none to set. Cloudflare's notification list (dashboard → Alerts) has nothing for
+  Workers or D1 on any plan: no weekly summary, no usage alert. The uptime check covers being down or over
+  the daily limit; for the trend, look at the Worker's **Metrics** tab (Workers & Pages → pomodorino) now
+  and then.
 - **Cleanup:** done: the old KV namespace from before D1 is deleted.
 
 ## 2. Unit tests on the watch
