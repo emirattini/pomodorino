@@ -1,6 +1,6 @@
 # Next moves
 
-Where Pomodorino stands (27 November 2026) and what to do next, in order.
+Where Pomodorino stands (1 December 2026) and what to do next, in order.
 
 **Today:** a Connect IQ watch app for 45 round, five-button Garmin watches, with a glance and tasks from
 Todoist. Anyone can connect their Todoist through the hosted server (`pomodorino.erattini.workers.dev`,
@@ -11,7 +11,7 @@ Rust on Cloudflare Workers + D1). Version 1.1.0 is **submitted to the Garmin sto
   GitHub (`.github/workflows/server.yml`, environment `production`).
 - Uptime check twice a day (`.github/workflows/uptime.yml`): GitHub emails you if the server is down or over
   the free plan's daily requests (Cloudflare error 1027).
-- 45 watches: fonts per screen size and icons per watch in `devices/` (see the README's Setup).
+- 45 watches: fonts per screen size and icons per watch in `garmin/devices/` (see the README's Setup).
 - Store listing, screenshots, hero and cover images (`design/store/`); website on GitHub Pages (`site/`).
 
 **The reusable part** is the server and its watch API ([`tasks-spec.md`](tasks-spec.md) §5, pairing in
@@ -22,7 +22,7 @@ use them as they are. Every other platform needs its own watch app.
 
 | # | Move | Why now | Size |
 |---|---|---|---|
-| 1 | Monitoring on Cloudflare | strangers will depend on the server as soon as the store approves the app | an hour |
+| 1 | Monitoring on Cloudflare (logs on; check the dashboard notifications) | strangers will depend on the server as soon as the store approves the app | minutes left |
 | 2 | Unit tests on the watch (started) | 45 watches and a timer that runs in the background: the logic must not regress | as you go |
 | 3 | After approval: watch reviews and issues | the first users tell you what to do next | ongoing |
 | 4 | Translations (done: Italian, French, German, Spanish) | in the next release, 1.2 | |
@@ -37,7 +37,7 @@ use them as they are. Every other platform needs its own watch app.
 The free plan has no bill to run up: past 100,000 requests a day the Worker answers with error 1027 until
 midnight UTC. The uptime check already notices that. What's missing is seeing *why* something fails.
 
-- **Workers Logs:** `[observability] enabled = true` in `server/wrangler.toml`, then deploy. Every request
+- **Workers Logs:** done: `[observability] enabled = true` in `server/wrangler.toml`. Every request
   and every `console_log!` becomes searchable in the dashboard (Workers → pomodorino → Logs), kept for a few
   days. Included in the free plan.
 - **Notifications** (dashboard → Notifications): check that the Workers weekly summary is on; it shows the
@@ -68,7 +68,7 @@ stays manual either way.
 
 ## 4. Translations
 
-**Done** for 1.2: Italian, French, German and Spanish (`resources-ita/`, `-fre/`, `-deu/`, `-spa/`), with the
+**Done** for 1.2: Italian, French, German and Spanish (`garmin/resources-ita/`, `-fre/`, `-deu/`, `-spa/`), with the
 accented letters added to the styles' fonts; checked in all five styles on 390 and 240 px screens. Still in
 English: the credits screen and the server's pages (connect, privacy). Before the release, have a native
 speaker read each file. The store listing could be translated too (`design/store/`).
