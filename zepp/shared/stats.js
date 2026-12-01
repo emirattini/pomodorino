@@ -5,6 +5,8 @@
 // `store` keeps JSON values ({ get(key), set(key, value) }, see shared/store.js); `clock` gives the epoch
 // seconds now, so the tests can set both.
 
+import { local, fromLocal } from './tz.js'
+
 const KEY = 'hist'
 const KEY_FOCUS = 'focus'
 const KEEP_DAYS = 370
@@ -13,15 +15,14 @@ const PART = 100000
 
 // YYYYMMDD of the local day containing epoch second `t`.
 export function dayKey(t) {
-  const d = new Date(t * 1000)
-  return String(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate())
+  const d = local(t)
+  return String(d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate())
 }
 
 // Noon of the local day containing `t`: stepping back whole days from here is safe across DST changes.
 export function noonOf(t) {
-  const d = new Date(t * 1000)
-  d.setHours(12, 0, 0, 0)
-  return Math.floor(d.getTime() / 1000)
+  const d = local(t)
+  return fromLocal(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12, 0, 0)
 }
 
 export class Stats {
@@ -124,7 +125,7 @@ export class Stats {
       out.push({
         count: this.countOn(k),
         goal: i === 0 ? todayGoal : this.goalOn(k),
-        weekday: new Date(t * 1000).getDay(),
+        weekday: local(t).getUTCDay(),
         partSec: this.partialOn(k),
       })
     }

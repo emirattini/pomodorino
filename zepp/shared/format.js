@@ -1,3 +1,5 @@
+import { local } from './tz.js'
+
 // "$1$ / $2$ today" with the values filled in: the same placeholders as the Garmin app's strings, since
 // page/i18n/*.po are made from them (tools/zepp_i18n.py).
 export function fill(s, args) {
@@ -17,7 +19,7 @@ export function mmss(sec) {
 
 // "14:25" (24 h); `t` in epoch seconds, local time.
 export function clockText(t) {
-  const d = new Date(t * 1000)
-  const m = d.getMinutes()
-  return d.getHours() + ':' + (m < 10 ? '0' : '') + m
+  const d = local(t)
+  const m = d.getUTCMinutes()
+  return d.getUTCHours() + ':' + (m < 10 ? '0' : '') + m
 }

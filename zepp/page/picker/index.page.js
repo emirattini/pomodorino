@@ -44,8 +44,8 @@ Page({
         align_h: align.CENTER_H, align_v: align.CENTER_V,
       })
     label(cy - 150 * s, 50 * s, 30, 0xffffff, t(SPECS[key][0]))
-    valueText = label(cy - 70 * s, 120 * s, 100, 0xffffff, String(value))
-    label(cy + 10 * s, 40 * s, 26, 0x8a8a8a, t(SPECS[key][4]))
+    valueText = label(cy - 80 * s, 120 * s, 100, 0xffffff, String(value)) // centred on the −/+ buttons
+    label(cy + 22 * s, 40 * s, 26, 0x8a8a8a, t(SPECS[key][4]))
     const button = (x, y, bw, text, color, click) =>
       createWidget(widget.BUTTON, {
         x: Math.round(x), y: Math.round(y), w: Math.round(bw), h: Math.round(80 * s), radius: Math.round(40 * s),

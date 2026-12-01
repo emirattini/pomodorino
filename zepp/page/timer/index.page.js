@@ -1,6 +1,7 @@
 // The timer screen: a ring for the phase's progress, the time left, the phase, and the day's goal.
-// Tap the time (or press the upper button) to start or pause; the button below the time opens the menu;
-// the lower button opens the statistics.
+// Tap the time (or press SELECT / UP, on watches that have them) to start or pause; the button below the
+// time opens the menu; the lower button opens the statistics. On Balance the upper button is the system's
+// Home key, which apps don't get.
 // While it's open it alerts by itself; when it closes it sets an alarm for the end of the running phase
 // (app-service/alarm.js notifies then).
 import { createWidget, deleteWidget, widget, align, prop, event } from '@zos/ui'
@@ -11,7 +12,7 @@ import { setWakeUpRelaunch } from '@zos/display'
 import { Vibrator, VIBRATOR_SCENE_DURATION } from '@zos/sensor'
 import * as E from '../../shared/engine.js'
 import { Timer } from '../../shared/timer.js'
-import { store, clock } from '../../shared/store.js'
+import { store, clock, syncZone } from '../../shared/store.js'
 import { cancelWake, scheduleWake } from '../../shared/wake.js'
 import { mmss, clockText } from '../../shared/format.js'
 import { t, n } from '../../shared/text.js'
@@ -21,6 +22,7 @@ let timer = null
 let ui = null
 let ticker = null
 let seenRev = 0
+let ticks = 0
 
 // The texts the background service shows: it can't read page/i18n, so they're kept in storage for it.
 function keepWakeTexts() {
@@ -121,6 +123,7 @@ function startPause() {
 }
 
 function onTick() {
+  if (++ticks % 60 === 0) syncZone() // the zone can change while the screen stays open (DST, travel)
   // The menu and the settings change the timer through their own copy: then start again from storage.
   const rev = store.get('rev') || 0
   if (rev !== seenRev) {
