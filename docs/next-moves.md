@@ -4,7 +4,7 @@ Where Pomodorino stands (1 December 2026) and what to do next, in order.
 
 **Today:** a Connect IQ watch app for 45 round, five-button Garmin watches, with a glance and tasks from
 Todoist. Anyone can connect their Todoist through the hosted server (`pomodorino.erattini.workers.dev`,
-Rust on Cloudflare Workers + D1). Version 1.1.0 is **submitted to the Garmin store and waiting for approval**.
+Rust on Cloudflare Workers + D1). Version 1.1.0 is **approved and in the Connect IQ Store** ([its page](https://apps.garmin.com/apps/66044958-1f08-4716-bb8c-f1d1efbdf841), 1 December 2026).
 
 **Done since the first plan:**
 - Server CI: `cargo fmt` / `clippy` / `test` on every change, deploys from `main` after one approval on
@@ -22,9 +22,9 @@ use them as they are. Every other platform needs its own watch app.
 
 | # | Move | Why now | Size |
 |---|---|---|---|
-| 1 | Monitoring on Cloudflare (logs on; check the dashboard notifications) | strangers will depend on the server as soon as the store approves the app | minutes left |
+| 1 | Monitoring on Cloudflare (logs on; check the dashboard notifications) | strangers depend on the server now that the app is in the store | minutes left |
 | 2 | Unit tests on the watch (started) | 45 watches and a timer that runs in the background: the logic must not regress | as you go |
-| 3 | After approval: watch reviews and issues | the first users tell you what to do next | ongoing |
+| 3 | Now that it's approved: watch reviews and issues | the first users tell you what to do next | ongoing |
 | 4 | Translations (done: Italian, French, German, Spanish) | in the next release, 1.2 | |
 | 5 | A second task app (TickTick or Microsoft To Do) | the server is built for it (`TaskProvider`); widens who can use it | a few days each |
 | 6 | A second watch platform: **Amazfit (Zepp OS), started** (`zepp/`, runs in the simulator; paused), then maybe Wear OS | more users; the server is reused | weeks (new app) |
@@ -57,7 +57,7 @@ GitHub release. That needs the Connect IQ SDK in CI (its download sits behind a 
 Docker images exist) and your developer key as a secret. Garmin has no upload API, so publishing to the store
 stays manual either way.
 
-## 3. After the store approval
+## 3. Now that it's in the store
 
 - Donations: the Buy Me a Coffee link is in the README; add it to the store description and the server's home
   page if Garmin's store rules allow links there.

@@ -4,6 +4,8 @@ A Pomodoro watch app for Garmin watches, built with Connect IQ. It runs on 45 ro
 Forerunner 70 to 970, fēnix 7 / 8 / 9 / E, epix Gen 2, Enduro 3 / 4, Instinct 3 AMOLED and MARQ (the list is in
 [`design/store/listing.md`](design/store/listing.md)). Made on a Forerunner 165.
 
+**Get it on the [Connect IQ Store](https://apps.garmin.com/apps/66044958-1f08-4716-bb8c-f1d1efbdf841).**
+
 Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](https://buymeacoffee.com/emileroutin).
 
 ## Features
