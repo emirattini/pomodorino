@@ -12,7 +12,7 @@ Rust on Cloudflare Workers + D1). Version 1.1.0 is **submitted to the Garmin sto
 - Uptime check twice a day (`.github/workflows/uptime.yml`): GitHub emails you if the server is down or over
   the free plan's daily requests (Cloudflare error 1027).
 - 45 watches: fonts per screen size and icons per watch in `devices/` (see the README's Setup).
-- Store listing, screenshots, hero and cover images (`docs/store/`); website on GitHub Pages (`site/`).
+- Store listing, screenshots, hero and cover images (`design/store/`); website on GitHub Pages (`site/`).
 
 **The reusable part** is the server and its watch API ([`tasks-spec.md`](tasks-spec.md) §5, pairing in
 [`auth-flow.html`](auth-flow.html)). Any watch that can make HTTP requests and open a link on the phone can
@@ -47,7 +47,7 @@ midnight UTC. The uptime check already notices that. What's missing is seeing *w
 
 ## 2. Unit tests on the watch
 
-**Started:** `./build.sh test` runs 55 tests in the simulator (`tests/`): the session engine (`PomoEngine`),
+**Started:** `garmin/build.sh test` runs 55 tests in the simulator (`garmin/tests/`): the session engine (`PomoEngine`),
 the controller (`PomoController`: buttons, settings, what a task session sends, a task across days, with a
 clock the test sets), the statistics and streak (`Stats`), the offline queue and cached list (`TaskSync`).
 Next: add a test with every bug fix. Running them in CI would need the SDK there (see below).
@@ -71,7 +71,7 @@ stays manual either way.
 **Done** for 1.2: Italian, French, German and Spanish (`resources-ita/`, `-fre/`, `-deu/`, `-spa/`), with the
 accented letters added to the styles' fonts; checked in all five styles on 390 and 240 px screens. Still in
 English: the credits screen and the server's pages (connect, privacy). Before the release, have a native
-speaker read each file. The store listing could be translated too (`docs/store/`).
+speaker read each file. The store listing could be translated too (`design/store/`).
 
 ## 5. Other task apps
 

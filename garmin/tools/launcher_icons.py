@@ -6,8 +6,8 @@ common icon size among our watches goes to devices/round-<W>x<W>/drawables/; a w
 screen size's icon gets its own devices/<device>/drawables/. Connect IQ picks the most specific folder.
 It then rewrites the resource paths in monkey.jungle so the compiler finds every folder under devices/.
 
-Usage: tools/launcher_icons.py      (after adding watches to manifest.xml)
-Source: docs/icons/photo/vine_single_360.png (photo: Luc Viatour, CC BY-SA 3.0).
+Usage: garmin/tools/launcher_icons.py      (after adding watches to manifest.xml)
+Source: design/icons/photo/vine_single_360.png (photo: Luc Viatour, CC BY-SA 3.0).
 """
 import json
 import os
@@ -17,9 +17,10 @@ from collections import Counter, defaultdict
 
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # garmin/
+DESIGN = os.path.join(os.path.dirname(ROOT), "design")
 DEVICES = os.path.expanduser("~/.Garmin/ConnectIQ/Devices")
-SOURCE = os.path.join(ROOT, "docs/icons/photo/vine_single_360.png")
+SOURCE = os.path.join(DESIGN, "icons/photo/vine_single_360.png")
 DEFAULT = 54  # resources/drawables/launcher_icon.png
 DRAWABLES_XML = os.path.join(ROOT, "resources/drawables/drawables.xml")
 VARIANTS = os.path.join(ROOT, "devices")  # per screen size / per watch resources (fonts, icons)

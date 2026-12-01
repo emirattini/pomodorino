@@ -3,26 +3,26 @@
 
 Usage: hero.py OUT.png [FRONT BACK]   styles: ember drain mono liquid classic (default: ember liquid)
        hero.py OUT.png --tasks         the Todoist banner: today's tasks in front (the simulator screenshot
-                                        docs/store/screens/screen_7_tasks.png), Drain behind
-The style screens are the design mockups from tools/variants.py (rendered here at 2x for sharpness),
+                                        design/store/screens/screen_7_tasks.png), Drain behind
+The style screens are the design mockups from design/tools/variants.py (rendered here at 2x for sharpness),
 not simulator screenshots. The tomato is the launcher-icon cutout (photo: Luc Viatour, CC BY-SA 3.0).
 """
 import math, os, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository
 OUT = sys.argv[1]
 TASKS = sys.argv[2:3] == ["--tasks"]
 FRONT, BACK = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else ("ember", "liquid")
 # mockup progress (p) and animation phase (t) that look good for each style
 POSE = {"ember": (0.62, 0.25), "drain": (0.40, 0.25), "mono": (0.58, 0.25), "liquid": (0.55, 0.40), "classic": (0.62, 0.25)}
-FONTS = f"{ROOT}/tools/fonts"
+FONTS = f"{ROOT}/garmin/tools/fonts"
 HW, HH = 1440, 720
 
 # Load the variant drawing functions from variants.py without running its main part.
-src = open(f"{ROOT}/tools/variants.py").read()
+src = open(f"{ROOT}/design/tools/variants.py").read()
 ns = {"__name__": "variants"}
-# variants.py used the Google Fonts download names; point them at the copies in tools/fonts.
+# variants.py used the Google Fonts download names; point them at the copies in garmin/tools/fonts.
 ALIAS = {"Outfitwght.ttf": "Outfit-VF.ttf", "JetBrainsMonowght.ttf": "JetBrainsMono-VF.ttf",
          "PlayfairDisplaywght.ttf": "PlayfairDisplay-VF.ttf", "BebasNeue-Regular.ttf": "BebasNeue-Regular.ttf"}
 FD = os.path.join(os.environ.get("TMPDIR", "/tmp"), "pomodorino-hero-fonts")
@@ -46,8 +46,8 @@ def screen(name, p, t):
 
 
 def capture(name):
-    """A 390 px simulator screenshot from docs/store/screens/ as a round RGBA face at 780 px."""
-    img = Image.open(f"{ROOT}/docs/store/screens/{name}.png").convert("RGBA").resize((W, W), Image.LANCZOS)
+    """A 390 px simulator screenshot from design/store/screens/ as a round RGBA face at 780 px."""
+    img = Image.open(f"{ROOT}/design/store/screens/{name}.png").convert("RGBA").resize((W, W), Image.LANCZOS)
     mask = Image.new("L", (W, W), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, W - 1, W - 1), fill=255)
     img.putalpha(mask)
@@ -132,7 +132,7 @@ shadowed(canvas, front, (fx, fy), blur=34, alpha=200)
 # ---- text block ----
 d = ImageDraw.Draw(canvas)
 x0 = 90
-tom = Image.open(f"{ROOT}/docs/icons/photo/vine_single_cutout.png").convert("RGBA")
+tom = Image.open(f"{ROOT}/design/icons/photo/vine_single_cutout.png").convert("RGBA")
 tom = tom.resize((150, 150), Image.LANCZOS)
 shadowed(canvas, tom, (x0 - 10, 78), blur=14, alpha=140)
 

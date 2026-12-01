@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Icons for the Connect IQ store on the watch ("App Store on Device"): 128x128, the two the upload form takes.
 
-Usage: tools/store_icons.py      -> docs/store/device_icons/icon_128_full.png      24-bit color (AMOLED)
-                                    docs/store/device_icons/icon_128_64colors.png  64 colors (MIP)
+Usage: design/tools/store_icons.py -> design/store/device_icons/icon_128_full.png      24-bit color (AMOLED)
+                                     design/store/device_icons/icon_128_64colors.png  64 colors (MIP)
 
-The tomato is the launcher icon's source (docs/icons/photo/vine_single_360.png; photo: Luc Viatour,
+The tomato is the launcher icon's source (design/icons/photo/vine_single_360.png; photo: Luc Viatour,
 CC BY-SA 3.0), on black like the watch. The 64-color one uses Garmin's MIP palette (red, green and blue
 each at 0, 85, 170, 255), dithered to keep the shading, and its PNG palette holds exactly those 64 colors.
 """
@@ -12,9 +12,9 @@ import os
 
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, "docs/icons/photo/vine_single_360.png")
-OUT = os.path.join(ROOT, "docs/store/device_icons")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository
+SOURCE = os.path.join(ROOT, "design/icons/photo/vine_single_360.png")
+OUT = os.path.join(ROOT, "design/store/device_icons")
 SIZE = 128
 MARGIN = 6  # px of black around the tomato, so it doesn't touch the edge
 

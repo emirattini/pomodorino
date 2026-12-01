@@ -17,12 +17,12 @@ if [ ! -f developer_key.der ]; then
 fi
 
 # Personal task-server settings, compiled in (Garmin Connect only shows app settings for store installs).
-# Debug builds use server/.server-url and server/.api-key when both exist; release builds never do.
+# Debug builds use ../server/.server-url and ../server/.api-key when both exist; release builds never do.
 write_personal() {
     local url="" key=""
-    if [ "$1" = yes ] && [ -f server/.server-url ] && [ -f server/.api-key ]; then
-        url="$(tr -d '[:space:]' < server/.server-url)"
-        key="$(tr -d '[:space:]' < server/.api-key)"
+    if [ "$1" = yes ] && [ -f ../server/.server-url ] && [ -f ../server/.api-key ]; then
+        url="$(tr -d '[:space:]' < ../server/.server-url)"
+        key="$(tr -d '[:space:]' < ../server/.api-key)"
         echo "Task server: $url (personal settings compiled in)"
     fi
     mkdir -p gen

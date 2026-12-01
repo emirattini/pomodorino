@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Makes the Amazfit app's translations (zepp/page/i18n/<language>.po) from the Garmin app's strings
-(resources/strings/strings.xml and resources-<lang>/strings/strings.xml), so both apps share one set of
+(garmin/resources/strings/strings.xml and garmin/resources-<lang>/strings/strings.xml), so both apps share one set of
 texts. Strings only the Amazfit app needs are in ZEPP_ONLY below. Run it after changing any strings.xml.
 
 Placeholders stay as they are ($1$, $2$...): zepp/shared/text.js fills them in like the Garmin app does.
@@ -10,7 +10,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")  # the repository
 LANGS = {"eng": "en-US", "ita": "it-IT", "fre": "fr-FR", "deu": "de-DE", "spa": "es-ES"}
 
 # id -> {Garmin language: text}
@@ -27,7 +27,7 @@ ZEPP_ONLY = {
 
 def strings(lang):
     folder = "resources" if lang == "eng" else f"resources-{lang}"
-    tree = ET.parse(os.path.join(ROOT, folder, "strings", "strings.xml"))
+    tree = ET.parse(os.path.join(ROOT, "garmin", folder, "strings", "strings.xml"))
     return {s.get("id"): s.text or "" for s in tree.getroot().iter("string")}
 
 
@@ -44,7 +44,7 @@ def main():
         texts.update(strings(lang))
         for key, by_lang in ZEPP_ONLY.items():
             texts[key] = by_lang.get(lang, by_lang["eng"])
-        lines = [f"# Made by tools/zepp_i18n.py from the Garmin app's strings ({lang}). Don't edit by hand.", ""]
+        lines = [f"# Made by zepp/tools/zepp_i18n.py from the Garmin app's strings ({lang}). Don't edit by hand.", ""]
         for key in sorted(texts):
             if not re.fullmatch(r"\w+", key):
                 raise SystemExit(f"bad id {key!r}")

@@ -8,8 +8,8 @@ The tomato is the launcher-icon cutout (photo: Luc Viatour, CC BY-SA 3.0).
 import math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTS = f"{ROOT}/tools/fonts"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository
+FONTS = f"{ROOT}/garmin/tools/fonts"
 NOTO = "/usr/share/fonts/noto"
 OUT = sys.argv[1]
 S = 500
@@ -89,7 +89,7 @@ def background():
     return Image.composite(Image.new("RGBA", (N, N), (120, 32, 18, 255)), img, glow.point(lambda v: v * 150 // 255))
 
 
-TOM = Image.open(f"{ROOT}/docs/icons/photo/vine_single_cutout.png").convert("RGBA")
+TOM = Image.open(f"{ROOT}/design/icons/photo/vine_single_cutout.png").convert("RGBA")
 TOM = TOM.crop(TOM.getbbox())
 
 

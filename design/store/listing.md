@@ -86,20 +86,20 @@ Version 1.0.0: first release (Forerunner 165).
 
 ## Files
 
-- App package: `bin/Pomodorino.iq` (build with `./build.sh release`)
-- Hero image (1440x720): `docs/store/hero_tasks.png` (today's tasks + Drain, from 1.1.0; made with
-  `tools/hero.py OUT --tasks`). Earlier: `docs/store/hero.png` (Ember + Liquid) or
-  `docs/store/hero_drain_mono.png`, made with `tools/hero.py OUT [FRONT BACK]`
-- Cover image (500x500): one of `docs/store/covers/cover_<style>.png` (comparison: `cover_sheet.png`),
-  made with `tools/cover.py docs/store/covers`
-- Icons for the store on the watch ("App Store on Device", optional, 128x128): `docs/store/device_icons/`:
+- App package: `garmin/bin/Pomodorino.iq` (build with `garmin/build.sh release`)
+- Hero image (1440x720): `design/store/hero_tasks.png` (today's tasks + Drain, from 1.1.0; made with
+  `design/tools/hero.py OUT --tasks`). Earlier: `design/store/hero.png` (Ember + Liquid) or
+  `design/store/hero_drain_mono.png`, made with `design/tools/hero.py OUT [FRONT BACK]`
+- Cover image (500x500): one of `design/store/covers/cover_<style>.png` (comparison: `cover_sheet.png`),
+  made with `design/tools/cover.py design/store/covers`
+- Icons for the store on the watch ("App Store on Device", optional, 128x128): `design/store/device_icons/`:
   `icon_128_full.png` in the 24-bit color slot, `icon_128_64colors.png` in the 64 color slot. Made with
-  `tools/store_icons.py`.
+  `design/tools/store_icons.py`.
 - Icon: the store takes it from the app package. If the form asks for a bigger image, the original photo is on
-  Wikimedia Commons (File:Tomates_cerises_Luc_Viatour.jpg) and can be cut out again with `tools/photo_icon.py`.
-- Screenshots (390x390): `docs/store/screens/screen_<n>_<name>.png`.
-  - 1-6: one per style plus the statistics screen, made with `tools/screens.py docs/store/screens` from a
+  Wikimedia Commons (File:Tomates_cerises_Luc_Viatour.jpg) and can be cut out again with `design/tools/photo_icon.py`.
+- Screenshots (390x390): `design/store/screens/screen_<n>_<name>.png`.
+  - 1-6: one per style plus the statistics screen, made with `design/tools/screens.py design/store/screens` from a
     port of the styles' drawing code and the app's own fonts.
   - 7-11, the Todoist features: today's tasks, the timer on a task, estimate vs actual at the end, "Still
     working on" on a new day, connecting from the phone. Real captures from the simulator
-    (`tools/sim.sh`, Forerunner 165) with the server's demo tasks.
+    (`garmin/tools/sim.sh`, Forerunner 165) with the server's demo tasks.

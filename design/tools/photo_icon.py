@@ -16,7 +16,7 @@ MAGIC = (255, 0, 254)
 # name -> (source, crop box as fractions (x0, y0, x1, y1), center to keep (fractions of the crop),
 #          min saturation 0-255, min brightness 0-255, (brightness, color) boost)
 CUTS = {
-    "your_yellow": ("docs/icons/real/image.png", (0, 0, 1, 1), (0.49, 0.55), 175, 60, (1.0, 1.0)),
+    "your_yellow": ("design/icons/real/image.png", (0, 0, 1, 1), (0.49, 0.55), 175, 60, (1.0, 1.0)),
     "orange_datterino": ("orange_datterino", (0, 0, 1, 1), (0.5, 0.5), 175, 60, (1.0, 1.0)),
     "orange_pile": ("orange_pile", (0, 0, 1, 1), (0.5, 0.5), 160, 60, (1.0, 1.0)),
     "red_datterino": ("red_datterino", (0, 0, 1, 1), (0.49, 0.45), 90, 40, (1.35, 1.25)),

@@ -1,4 +1,4 @@
-# Made by tools/zepp_i18n.py from the Garmin app's strings (deu). Don't edit by hand.
+# Made by zepp/tools/zepp_i18n.py from the Garmin app's strings (deu). Don't edit by hand.
 
 msgid "ActionStart"
 msgstr "Starten"

@@ -114,7 +114,7 @@ still works.
 
 Optional, single-user: `npx wrangler secret put API_KEY` (any long random string, `openssl rand -hex 24`)
 and `npx wrangler secret put TODOIST_TOKEN` (Todoist → Settings → Integrations → Developer) let a watch
-use that key directly. `./build.sh` compiles in `server/.server-url` and `server/.api-key` (both
+use that key directly. `garmin/build.sh` compiles in `server/.server-url` and `server/.api-key` (both
 git-ignored) for builds you install yourself; release builds never include them.
 
 ## Todoist specifics
