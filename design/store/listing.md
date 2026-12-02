@@ -42,7 +42,7 @@ The timer
 - Optional auto-start of the next session.
 - START is button-only. Taps on the screen are ignored, so a stray touch can't pause your timer.
 
-Controls: START starts, pauses and resumes. UP opens the menu (tasks, skip break, restart, statistics, settings, Connect Todoist). DOWN shows the statistics.
+Controls: START starts, pauses and resumes. UP opens the menu (tasks, skip break, restart, settings, Connect Todoist). DOWN shows the statistics.
 
 Privacy: tasks go through Pomodorino's server, which keeps only what Todoist can't store (minutes spent per task). Details: https://pomodorino.erattini.workers.dev/privacy
 Pomodorino is not created by, affiliated with, or supported by Doist.

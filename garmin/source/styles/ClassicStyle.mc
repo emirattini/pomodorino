@@ -69,6 +69,11 @@ class ClassicStyle extends Style {
         Draw.statusLine(dc, cx, cy + (88 * s).toNumber(), cx - (55 * s).toNumber(), _small, status, Theme.shade(CREAM, 0.45), f);
     }
 
+    // Above the tomatoes, which run along the bottom edge.
+    function arrowRise() as Number {
+        return 35;
+    }
+
     // The daily goal as tomatoes along the bottom edge.
     private function drawTomatoes(dc as Dc, cx as Number, cy as Number, s as Float, f as Frame) as Void {
         var small = f.goal > 12;

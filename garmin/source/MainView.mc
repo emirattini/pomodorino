@@ -68,6 +68,22 @@ class MainView extends WatchUi.View {
             _styleIdx = idx;
         }
         (_style as Style).draw(dc, buildFrame(_ctrl, false));
+        drawMoreBelow(dc, (_style as Style).arrowRise());
+    }
+
+    // A small chevron at the bottom: DOWN (or swipe up) shows the statistics. `rise` is its distance from the
+    // bottom edge, from the style (sizes for a 390 px screen, scaled).
+    private function drawMoreBelow(dc as Dc, rise as Number) as Void {
+        var w = dc.getWidth();
+        var s = w / 390.0;
+        var cx = w / 2;
+        var half = (9 * s).toNumber();
+        var y = dc.getHeight() - (rise * s).toNumber();
+        dc.setColor(0x777777, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(w > 300 ? 3 : 2);
+        dc.drawLine(cx - half, y - half / 2, cx, y + half / 2);
+        dc.drawLine(cx, y + half / 2, cx + half, y - half / 2);
+        dc.setPenWidth(1);
     }
 }
 

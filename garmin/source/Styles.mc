@@ -90,6 +90,12 @@ class Style {
 
     function draw(dc as Dc, f as Frame) as Void {
     }
+
+    // How far above the bottom edge the "statistics below" arrow sits, in pixels of a 390 px screen
+    // (MainView draws it): in the gap between the goal text and the goal ring.
+    function arrowRise() as Number {
+        return 19;
+    }
 }
 
 // ---- Drawing helpers shared by styles ----

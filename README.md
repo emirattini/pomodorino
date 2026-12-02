@@ -33,8 +33,8 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 | Button | Action |
 |---|---|
 | START (top right) | Start / pause / resume (button only: screen taps are ignored so a stray touch can't stop the timer) |
-| UP (or swipe down) / hold UP | Menu: choose / finish task (task mode), skip break / break now, restart session, stop, statistics, settings, connect / disconnect Todoist, credits |
-| DOWN (or swipe up) | Statistics (last 7 days, streak) |
+| UP (or swipe down) / hold UP | Menu: choose / finish task (task mode), skip break / break now, restart session, stop, settings, connect / disconnect Todoist, credits |
+| DOWN (or swipe up) | Statistics (last 7 days, streak): the small arrow at the bottom of the timer points to them |
 | BACK | Exit. The timer keeps running and you'll get a prompt when the session ends |
 
 In number pickers and the style picker: UP/DOWN to change, START to save, BACK to cancel.

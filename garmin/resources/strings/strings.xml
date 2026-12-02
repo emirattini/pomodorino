@@ -50,7 +50,7 @@
     <string id="RestartSub">Reset this timer</string>
     <string id="Stop">Stop</string>
     <string id="StopSub">End the set</string>
-    <string id="Statistics">Statistics</string>
+    <string id="Statistics">Statistics</string> <!-- not on the Garmin watch now (DOWN opens them); the Amazfit menu uses it -->
     <string id="Settings">Settings</string>
     <string id="Connect">Connect Todoist</string>
     <string id="ConnectSub">Work on today's tasks</string>

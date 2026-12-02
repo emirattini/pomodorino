@@ -19,7 +19,6 @@ function openMainMenu(ctrl as PomoController) as Void {
             menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.Stop), Tr.s(Rez.Strings.StopSub), :stop, null));
         }
     }
-    menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.Statistics), null, :stats, null));
     menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.Settings), null, :settings, null));
     if (TaskSync.deviceKey().equals("")) {
         menu.addItem(new WatchUi.MenuItem(Tr.s(Rez.Strings.Connect), Tr.s(Rez.Strings.ConnectSub), :connect, null));
@@ -57,8 +56,6 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :stop) {
             _ctrl.stopAll();
             WatchUi.popView(WatchUi.SLIDE_DOWN);
-        } else if (id == :stats) {
-            WatchUi.pushView(new StatsView(_ctrl), new StatsDelegate(), WatchUi.SLIDE_LEFT);
         } else if (id == :settings) {
             openSettings(_ctrl);
         } else if (id == :connect) {
