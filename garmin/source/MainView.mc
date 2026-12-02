@@ -18,7 +18,8 @@ class MainView extends WatchUi.View {
     }
 
     // In task mode, the app opens on today's task list (once per launch, and only with no timer going).
-    // On the first open of a new day with a task still selected, it asks whether to go on with it first.
+    // On the first open of a new day with a task still selected, it asks whether to go on with it first;
+    // when the task's time today was up while the app was closed, it asks that.
     function onShow() as Void {
         if (_offered) {
             return;
@@ -27,6 +28,9 @@ class MainView extends WatchUi.View {
         if (_ctrl.askContinue && _ctrl.hasTask()) {
             _ctrl.askContinue = false;
             later(method(:askStillWorking));
+        } else if (_ctrl.askTimeUp && _ctrl.hasTask()) {
+            _ctrl.askTimeUp = false;
+            later(method(:askTimeUp));
         } else if (TaskSync.enabled() && !_ctrl.hasTask() && _ctrl.phase() == PomoEngine.IDLE) {
             later(method(:offerTasks));
         }
@@ -55,9 +59,14 @@ class MainView extends WatchUi.View {
     function askStillWorking() as Void {
         done();
         if (_ctrl.hasTask()) {
-            var view = new StillWorkingView(_ctrl);
+            var view = new StillWorkingView(_ctrl, false);
             WatchUi.pushView(view, new StillWorkingDelegate(view, _ctrl), WatchUi.SLIDE_UP);
         }
+    }
+
+    function askTimeUp() as Void {
+        done();
+        openTimeUp(_ctrl);
     }
 
     function onUpdate(dc as Dc) as Void {

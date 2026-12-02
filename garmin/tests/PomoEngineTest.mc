@@ -185,4 +185,20 @@ module PomoEngineTest {
         PomoEngine.breakNow(brk, settings(false), 4000);
         return ok && Check.eq(logger, "not in a break", brk["end"], 9000);
     }
+
+    // When the task's focus today reaches its estimate (50 min) inside the running focus, for the wake-up.
+    (:test)
+    function timeUpInTheRunningFocus(logger as Logger) as Boolean {
+        var st = focusRunning(2500, 1); // started at 1000
+        var s = settings(false);
+        var task = { "est" => 50, "tup" => false };
+        var ok = Check.eq(logger, "30 min before: 20 into this one", PomoEngine.timeUpAt(st, s, task, 1800), 1000 + 1200)
+            && Check.eq(logger, "beyond this focus", PomoEngine.timeUpAt(st, s, task, 0), null)
+            && Check.eq(logger, "already reached", PomoEngine.timeUpAt(st, s, task, 3000), null);
+        task["tup"] = true;
+        ok = ok && Check.eq(logger, "already asked", PomoEngine.timeUpAt(st, s, task, 1800), null);
+        st["run"] = false;
+        task["tup"] = false;
+        return ok && Check.eq(logger, "paused", PomoEngine.timeUpAt(st, s, task, 1800), null);
+    }
 }

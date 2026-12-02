@@ -17,6 +17,7 @@
     <string id="WakeLongStarted" scope="background">Pomodoro done! Long break started.</string>
     <string id="WakeFocusWaits" scope="background">Break over. Ready to focus?</string>
     <string id="WakeFocusStarted" scope="background">Break over. Focus started.</string>
+    <string id="WakeTimeUp" scope="background">Time's up: $1$</string>
 
     <!-- Phases: menus, glance and the timer screens (some styles show them in capitals) -->
     <string id="Focus" scope="glance">Focus</string>
@@ -122,6 +123,8 @@
     <string id="StillWorkingOn">STILL WORKING ON</string>
     <string id="SoFar">$1$ so far</string>
     <string id="Continue">Continue</string>
+    <string id="TimeUp">TIME'S UP</string>
+    <string id="TodayMin">$1$ today</string>
 
     <!-- Phone settings (Garmin Connect app) -->
     <string id="ServerUrlTitle">Own server URL (optional)</string>

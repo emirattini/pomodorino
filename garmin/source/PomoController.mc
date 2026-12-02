@@ -26,14 +26,21 @@ class PomoController {
     // start (epoch s of the first start, 0 = not yet), foc (focus seconds of completed
     // pomodoros), pom (completed pomodoros), int (a pomodoro was cut short), day (midnight of the day
     // this time belongs to: each day's time is sent as its own session), last (epoch s of the last
-    // focus time added)
+    // focus time added), prev (focus seconds on this task in earlier sessions today), tup (its focus today
+    // has reached the estimate, or it has none: "Time's up" is asked once a day)
     var task as Dictionary? = null;
     // Set on the first open of a new day with a task still selected: MainView asks "Still working on
     // ...?" (StillWorkingView).
     var askContinue as Boolean = false;
+    // Set when the task's focus today reaches its estimate: "Time's up" (StillWorkingView), right away
+    // with the app open, else when it opens.
+    var askTimeUp as Boolean = false;
     private var _ticker as Timer.Timer?;
 
     const KEY_TASK = "task";
+    // Focus seconds per task today, from the task sessions already finished: { "day" => midnight,
+    // "sec" => { task id => seconds } }, so a task picked again the same day goes on from there.
+    const KEY_TASK_DAY = "taskDay";
 
     function initialize() {
         settings = PomoEngine.loadSettings();
@@ -63,11 +70,17 @@ class PomoController {
             _ticker = null;
         }
         saveState();
-        PomoEngine.scheduleWake(state);
+        var k = task;
+        PomoEngine.scheduleWake(state, k == null ? null : PomoEngine.timeUpAt(state, settings, k, PomoEngine.taskSecToday(k)));
     }
 
     function onTick() as Void {
         tick(true);
+        if (askTimeUp) {
+            askTimeUp = false;
+            alertFor(PomoEngine.FOCUS);
+            openTimeUp(self);
+        }
         WatchUi.requestUpdate();
     }
 
@@ -95,7 +108,21 @@ class PomoController {
                 alertFor(ended as Number);
             }
         }
+        checkTimeUp();
         return ended;
+    }
+
+    // The task's focus today has just reached its estimate: ask (once a day) whether to go on.
+    private function checkTimeUp() as Void {
+        var t = task;
+        if (t == null || t["tup"] == true || !(t["est"] instanceof Number)) {
+            return;
+        }
+        if (taskSecToday() >= (t["est"] as Number) * 60) {
+            t["tup"] = true;
+            saveTask();
+            askTimeUp = true;
+        }
     }
 
     // ---- queries ----
@@ -265,12 +292,40 @@ class PomoController {
 
     // t: one task from the server's list.
     function startTask(t as Dictionary) as Void {
+        var est = t["estimateMin"];
+        var prev = secToday(t["id"] as String);
         task = {
-            "id" => t["id"], "title" => t["title"], "est" => t["estimateMin"], "spent" => t["spentMin"],
+            "id" => t["id"], "title" => t["title"], "est" => est, "spent" => t["spentMin"],
             "sid" => TaskSync.newId(), "start" => 0, "foc" => 0, "pom" => 0, "int" => false,
-            "day" => today()
+            "day" => today(), "prev" => prev, "tup" => !reachable(est, prev)
         };
         saveTask();
+    }
+
+    // Whether "Time's up" can still come today: an estimate, not reached yet.
+    private function reachable(est, secSoFar as Number) as Boolean {
+        return est instanceof Number && est > 0 && secSoFar < (est as Number) * 60;
+    }
+
+    // Focus seconds on the task today in sessions already finished.
+    private function secToday(id as String) as Number {
+        var d = Application.Storage.getValue(KEY_TASK_DAY);
+        if (d instanceof Dictionary && d["day"] == today() && d["sec"] instanceof Dictionary) {
+            var sec = (d["sec"] as Dictionary)[id];
+            return sec instanceof Number ? sec : 0;
+        }
+        return 0;
+    }
+
+    // The selected task's focus seconds today, with the pomodoro in progress.
+    function taskSecToday() as Number {
+        var t = task;
+        return t == null ? 0 : PomoEngine.taskSecToday(t) + partialFocus();
+    }
+
+    // The same in minutes, rounded down.
+    function taskMinToday() as Number {
+        return taskSecToday() / 60;
     }
 
     // Seconds of focus in the pomodoro in progress (paused time doesn't count: "rem" stops).
@@ -300,6 +355,7 @@ class PomoController {
         }
         var id = t["id"] as String;
         var min = taskFocusMin();
+        rememberToday(id, taskSecToday());
         queueSession(t, min, nowSec(), (t["int"] as Boolean) || partialFocus() > 0);
         if (complete) {
             TaskSync.enqueue({ "k" => "c", "id" => id });
@@ -309,6 +365,13 @@ class PomoController {
         Application.Storage.deleteValue(KEY_TASK);
         stopAll();
         TaskSync.flush();
+    }
+
+    private function rememberToday(id as String, sec as Number) as Void {
+        var d = Application.Storage.getValue(KEY_TASK_DAY);
+        var bySec = (d instanceof Dictionary && d["day"] == today() && d["sec"] instanceof Dictionary) ? d["sec"] as Dictionary : {};
+        bySec[id] = sec;
+        Application.Storage.setValue(KEY_TASK_DAY, { "day" => today(), "sec" => bySec });
     }
 
     // First open of a new day with a task still selected: the earlier day's time goes to the server as its
@@ -344,8 +407,11 @@ class PomoController {
         t["pom"] = 0;
         t["int"] = false;
         t["day"] = midnight;
+        t["prev"] = 0;
+        t["tup"] = !reachable(t["est"], 0);
         saveTask();
         askContinue = true;
+        askTimeUp = false; // yesterday's: the time starts again today
         TaskSync.flush();
     }
 

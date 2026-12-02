@@ -304,18 +304,29 @@ class TaskSummaryDelegate extends WatchUi.BehaviorDelegate {
     }
 }
 
-// ---- a new day with a task still selected ----
+// ---- a new day with a task still selected, or its time is up ----
 
-// "Still working on <task>?" on the first open of a new day. Continue (or BACK) keeps the task; Finish task
-// opens the finish screen (complete it, or keep it open in Todoist), then today's list.
+// "Time's up" when the task's focus today reaches its estimate; the timer keeps going behind it.
+function openTimeUp(ctrl as PomoController) as Void {
+    if (ctrl.hasTask()) {
+        var view = new StillWorkingView(ctrl, true);
+        WatchUi.pushView(view, new StillWorkingDelegate(view, ctrl), WatchUi.SLIDE_UP);
+    }
+}
+
+// "Still working on <task>?" on the first open of a new day, or "Time's up" with `timeUp`. Continue (or
+// BACK) keeps the task; Finish task opens the finish screen (complete it, or keep it open in Todoist), then
+// today's list.
 class StillWorkingView extends WatchUi.View {
 
     var choice as Number = 0; // 0 continue, 1 finish
     private var _ctrl as PomoController;
+    private var _timeUp as Boolean;
 
-    function initialize(ctrl as PomoController) {
+    function initialize(ctrl as PomoController, timeUp as Boolean) {
         View.initialize();
         _ctrl = ctrl;
+        _timeUp = timeUp;
     }
 
     function onUpdate(dc as Dc) as Void {
@@ -326,10 +337,13 @@ class StillWorkingView extends WatchUi.View {
         }
         var h = dc.getHeight();
         var cx = dc.getWidth() / 2;
-        Draw.textFit(dc, cx, (h * 0.22).toNumber(), Graphics.FONT_XTINY, Tr.s(Rez.Strings.StillWorkingOn), Theme.DIM, 0);
+        Draw.textFit(dc, cx, (h * 0.22).toNumber(), Graphics.FONT_XTINY,
+            Tr.s(_timeUp ? Rez.Strings.TimeUp : Rez.Strings.StillWorkingOn), _timeUp ? Theme.GOAL : Theme.DIM, 0);
         drawTaskTitle(dc, cx, (h * 0.37).toNumber(), t["title"] as String);
         var spent = t["spent"] instanceof Number ? t["spent"] as Number : 0;
-        if (spent > 0) {
+        if (_timeUp) {
+            Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, Tr.f(Rez.Strings.TodayMin, [minutesText(_ctrl.taskMinToday())]), Theme.DIM, 0);
+        } else if (spent > 0) {
             Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, Tr.f(Rez.Strings.SoFar, [minutesText(spent)]), Theme.DIM, 0);
         }
         drawChoice(dc, cx, (h * 0.70).toNumber(), Tr.s(Rez.Strings.Continue), choice == 0);

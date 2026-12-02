@@ -7,6 +7,7 @@
     <string id="WakeLongStarted" scope="background">Pomodoro terminé ! Pause longue commencée.</string>
     <string id="WakeFocusWaits" scope="background">Pause terminée. On s'y remet ?</string>
     <string id="WakeFocusStarted" scope="background">Pause terminée. Focus commencé.</string>
+    <string id="WakeTimeUp" scope="background">Temps écoulé : $1$</string>
     <string id="Focus" scope="glance">Focus</string>
     <string id="ShortBreak" scope="glance">Pause courte</string>
     <string id="LongBreak" scope="glance">Pause longue</string>
@@ -94,6 +95,8 @@
     <string id="StillWorkingOn">TOUJOURS SUR</string>
     <string id="SoFar">$1$ jusqu'ici</string>
     <string id="Continue">Continuer</string>
+    <string id="TimeUp">TEMPS ÉCOULÉ</string>
+    <string id="TodayMin">$1$ aujourd'hui</string>
     <string id="ServerUrlTitle">URL de votre serveur (facultatif)</string>
     <string id="ServerUrlPrompt">https://pomodorino.example.workers.dev</string>
     <string id="ApiKeyTitle">Clé API de votre serveur (facultatif)</string>

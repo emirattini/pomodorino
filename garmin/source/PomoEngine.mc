@@ -140,13 +140,39 @@ module PomoEngine {
         return [done, last, lengths];
     }
 
-    // Schedules the background wake-up for the end of the running phase.
-    function scheduleWake(state as Dictionary) as Void {
+    // Schedules the background wake-up for the end of the running phase, or for `upAt` (timeUpAt) if sooner.
+    function scheduleWake(state as Dictionary, upAt as Number?) as Void {
         if (state["run"] as Boolean) {
-            Background.registerForTemporalEvent(new Time.Moment(state["end"] as Number));
+            var at = state["end"] as Number;
+            if (upAt != null && upAt < at) {
+                at = upAt;
+            }
+            Background.registerForTemporalEvent(new Time.Moment(at));
         } else {
             Background.deleteTemporalEvent();
         }
+    }
+
+    // When the selected task's focus today reaches its estimate, if that happens in the focus in progress
+    // (else null). `before`: the task's focus seconds today before this focus. `task` as PomoController
+    // stores it: "est" minutes, "tup" once it was reached (it's asked once a day).
+    function timeUpAt(state as Dictionary, settings as Dictionary, task as Dictionary?, before as Number) as Number? {
+        if (task == null || task["tup"] == true || !(task["est"] instanceof Number) || state["ph"] != FOCUS
+                || !(state["run"] as Boolean)) {
+            return null;
+        }
+        var need = (task["est"] as Number) * 60 - before;
+        var len = length(state, settings);
+        if (need <= 0 || need > len) {
+            return null;
+        }
+        return (state["end"] as Number) - len + need;
+    }
+
+    // The task's focus seconds today, as stored: earlier sessions today ("prev") and this one's ("foc").
+    function taskSecToday(task as Dictionary) as Number {
+        var prev = task["prev"] instanceof Number ? task["prev"] as Number : 0;
+        return prev + (task["foc"] as Number);
     }
 
     function wakeMessage(ended as Number, state as Dictionary) as String {

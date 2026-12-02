@@ -23,7 +23,9 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 - **On-watch settings**: style, focus, short break, long break, long break interval, daily goal, auto-start.
 - **Tasks (optional)**: work on today's tasks from Todoist. Pick a task when the app opens and see its title on
   the timer. When you finish, you get *estimated vs actual* time, can complete the task, and the focus time is
-  logged on it. Sessions are queued on the watch while the phone is away. It goes through a small server
+  logged on it. A task with an estimate tells you when today's focus on it reaches the estimate (*Time's
+  up*, also with the app closed) and asks whether to continue or finish: handy for a daily timebox like
+  "Study Rust ~90 min". Sessions are queued on the watch while the phone is away. It goes through a small server
   that is already running at `pomodorino.erattini.workers.dev`: users just choose **Connect Todoist**, nothing
   to install. Its code is in [`server/`](server/README.md) (Rust, Cloudflare Workers), for anyone who wants
   to run their own. Spec: [`docs/tasks-spec.md`](docs/tasks-spec.md).

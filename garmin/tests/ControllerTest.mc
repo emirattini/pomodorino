@@ -34,7 +34,7 @@ class TestController extends PomoController {
 // the watch has no server key: nothing can leave the simulator.
 module ControllerTest {
 
-    const KEYS = ["state", "settings", "task", "hist", "focus", "pending", "taskCache", "deviceKey"];
+    const KEYS = ["state", "settings", "task", "hist", "focus", "pending", "taskCache", "deviceKey", "taskDay"];
     const NOON_OFFSET = 43200;
 
     function begin() as Dictionary {
@@ -541,6 +541,94 @@ module ControllerTest {
         c.skipBreak();
         ok = ok && Check.eq(logger, "next focus", c.total(), 1800)
             && Check.eq(logger, "next focus left", c.remaining(), 1800);
+        end(saved);
+        return ok;
+    }
+
+    // ---- a task's time today reaches its estimate ----
+
+    // The estimate (40 min) is reached 15 minutes into the second pomodoro: asked once, the timer goes on.
+    (:test)
+    function timeUpWhenTodaysFocusReachesTheEstimate(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 40, "spentMin" => 40 }); // other days' time doesn't count
+        c.toggle();
+        c.wait(1500);
+        c.tick(false);
+        c.skipBreak();
+        c.wait(899);
+        c.tick(false);
+        var ok = Check.eq(logger, "not yet", c.askTimeUp, false);
+        c.wait(1);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "time's up", c.askTimeUp, true)
+            && Check.eq(logger, "minutes today", c.taskMinToday(), 40)
+            && Check.eq(logger, "focus still running", c.phase() == PomoEngine.FOCUS && c.isRunning(), true);
+        c.askTimeUp = false; // the screen was shown
+        c.wait(300);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "asked once", c.askTimeUp, false);
+        end(saved);
+        return ok;
+    }
+
+    // Picked again the same day, the task goes on from its earlier session's time; another task doesn't.
+    (:test)
+    function earlierSessionTodayCounts(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask(serverTask("t1", 0));
+        c.toggle();
+        c.wait(1500);
+        c.tick(false);
+        c.finishTask(false);
+        c.startTask(serverTask("t2", 0));
+        var ok = Check.eq(logger, "other task starts at 0", c.taskSecToday(), 0);
+        c.finishTask(false);
+        c.startTask(serverTask("t1", 25));
+        ok = ok && Check.eq(logger, "t1 goes on", c.taskSecToday(), 1500);
+        c.toggle();
+        c.wait(1500);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "time's up", c.askTimeUp, true);
+        end(saved);
+        return ok;
+    }
+
+    // No estimate, or already over it today: never asked.
+    (:test)
+    function noTimeUpWithoutEstimateOrWhenAlreadyOver(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => null, "spentMin" => null });
+        c.toggle();
+        c.wait(1500 * 3);
+        c.tick(false);
+        var ok = Check.eq(logger, "no estimate", c.askTimeUp, false);
+        c.finishTask(false);
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 25, "spentMin" => null });
+        c.toggle();
+        c.wait(60);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "already over today", c.askTimeUp, false);
+        end(saved);
+        return ok;
+    }
+
+    // A new day: the task's time today starts again, and so does the question.
+    (:test)
+    function newDayAsksAgain(logger as Logger) as Boolean {
+        var saved = begin();
+        var y = yesterdaysTask(3000, 2);
+        y["prev"] = 600;
+        y["tup"] = true;
+        Application.Storage.setValue("task", y);
+        var c = new TestController(noon());
+        c.newDay();
+        var ok = Check.eq(logger, "prev reset", task(c)["prev"], 0)
+            && Check.eq(logger, "can ask again", task(c)["tup"], false)
+            && Check.eq(logger, "today so far", c.taskSecToday(), 0);
         end(saved);
         return ok;
     }
