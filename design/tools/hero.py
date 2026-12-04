@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 """Connect IQ Store hero image (1440x720): title, tagline, feature pills, and two watch screens.
 
-Usage: hero.py OUT.png [FRONT BACK]   styles: ember drain mono liquid classic (default: ember liquid)
+Usage: hero.py OUT.png|OUT.jpg [FRONT BACK]   styles: ember drain mono liquid classic (default: ember liquid)
        hero.py OUT.png --tasks         the Todoist banner: today's tasks in front (the simulator screenshot
                                         design/store/screens/screen_7_tasks.png), Drain behind
+       hero.py OUT.png --task          Drain timing a task in front (design/tools/screens.py, demo task), the
+                                        finish screen behind (estimated vs actual, screen_9_finish.png)
 The style screens are the design mockups from design/tools/variants.py (rendered here at 2x for sharpness),
 not simulator screenshots. The tomato is the launcher-icon cutout (photo: Luc Viatour, CC BY-SA 3.0).
 """
-import math, os, sys
+import math, os, subprocess, sys, tempfile
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the repository
 OUT = sys.argv[1]
 TASKS = sys.argv[2:3] == ["--tasks"]
+TASK = sys.argv[2:3] == ["--task"]
+DEMO_TASK = "Write the Q4 report"  # one of the server's demo tasks, as in the captures
 FRONT, BACK = (sys.argv[2], sys.argv[3]) if len(sys.argv) > 3 else ("ember", "liquid")
 # mockup progress (p) and animation phase (t) that look good for each style
 POSE = {"ember": (0.62, 0.25), "drain": (0.40, 0.25), "mono": (0.58, 0.25), "liquid": (0.55, 0.40), "classic": (0.62, 0.25)}
@@ -45,9 +49,9 @@ def screen(name, p, t):
     return img
 
 
-def capture(name):
-    """A 390 px simulator screenshot from design/store/screens/ as a round RGBA face at 780 px."""
-    img = Image.open(f"{ROOT}/design/store/screens/{name}.png").convert("RGBA").resize((W, W), Image.LANCZOS)
+def capture(name, folder=f"{ROOT}/design/store/screens"):
+    """A 390 px screenshot (design/store/screens/ by default) as a round RGBA face at 780 px."""
+    img = Image.open(f"{folder}/{name}.png").convert("RGBA").resize((W, W), Image.LANCZOS)
     mask = Image.new("L", (W, W), 0)
     ImageDraw.Draw(mask).ellipse((0, 0, W - 1, W - 1), fill=255)
     img.putalpha(mask)
@@ -118,15 +122,26 @@ bg = Image.composite(warm, bg, glow.point(lambda v: v * 150 // 255))
 canvas = bg.convert("RGBA")
 
 # ---- watches: one behind on the right, one in front ----
-if TASKS:
+if TASK:
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([sys.executable, f"{ROOT}/design/tools/screens.py", tmp, DEMO_TASK], check=True,
+                       stdout=subprocess.DEVNULL)
+        front = watch(capture("screen_2_drain", tmp), 390)
+    back = watch(capture("screen_9_finish"), 320)
+elif TASKS:
     back = watch(screen("v_drain", *POSE["drain"]), 330)
     front = watch(capture("screen_7_tasks"), 390)
 else:
     back = watch(screen("v_" + BACK, *POSE[BACK]), 330)
     front = watch(screen("v_" + FRONT, *POSE[FRONT]), 390)
-shadowed(canvas, dim(back, 0.8), (HW - 28 - back.width, HH // 2 - back.height // 2 - 40))
-fx = 1012 - front.width // 2
-fy = HH // 2 - front.height // 2 + 10
+if TASK:  # staggered: the finish screen up right, its top half (estimated vs actual) clear of the front watch
+    BX, BY, FX, FY = 1230, 230, 960, 440
+    shadowed(canvas, dim(back, 0.85), (BX - back.width // 2, BY - back.height // 2))
+    fx, fy = FX - front.width // 2, FY - front.height // 2
+else:
+    shadowed(canvas, dim(back, 0.8), (HW - 28 - back.width, HH // 2 - back.height // 2 - 40))
+    fx = 1012 - front.width // 2
+    fy = HH // 2 - front.height // 2 + 10
 shadowed(canvas, front, (fx, fy), blur=34, alpha=200)
 
 # ---- text block ----
@@ -139,18 +154,21 @@ shadowed(canvas, tom, (x0 - 10, 78), blur=14, alpha=140)
 title = outfit(104, b"Bold")
 d.text((x0, 330), "Pomodorino", font=title, fill=(250, 244, 236), anchor="ls")
 tag = outfit(46, b"Regular")
-lines = ("Focus on today's", "tasks, on your wrist") if TASKS else ("The pomodoro timer", "for your wrist")
+lines = ("Focus on today's", "tasks, on your wrist") if TASKS or TASK else ("The pomodoro timer", "for your wrist")
 d.text((x0 + 4, 400), lines[0], font=tag, fill=(215, 205, 196), anchor="ls")
 d.text((x0 + 4, 454), lines[1], font=tag, fill=(215, 205, 196), anchor="ls")
 
 pill = outfit(34, b"Medium")
 px, py = x0, 506
-for label in (("Todoist", "Daily goal", "5 styles") if TASKS else ("Daily goal", "Streaks", "5 styles")):
+labels = {True: ("Todoist", "Daily goal", "5 styles")}.get(TASKS, ("Daily goal", "Streaks", "5 styles"))
+if TASK:
+    labels = ("Todoist", "Time's up", "5 styles")
+for label in labels:
     w = d.textlength(label, font=pill)
     box = (px, py, px + w + 44, py + 62)
     d.rounded_rectangle(box, radius=31, outline=(255, 176, 0), width=3)
     d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2 + 1), label, font=pill, fill=(255, 190, 60), anchor="mm")
     px = box[2] + 16
 
-canvas.convert("RGB").save(OUT, optimize=True)
+canvas.convert("RGB").save(OUT, optimize=True, **({"quality": 88, "subsampling": 0, "progressive": True} if OUT.endswith(".jpg") else {}))
 print("wrote", OUT, os.path.getsize(OUT) // 1024, "KB")

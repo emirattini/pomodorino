@@ -87,8 +87,9 @@ Version 1.0.0: first release (Forerunner 165).
 ## Files
 
 - App package: `garmin/bin/Pomodorino.iq` (build with `garmin/build.sh release`)
-- Hero image (1440x720): `design/store/hero_tasks.png` (today's tasks + Drain, from 1.1.0; made with
-  `design/tools/hero.py OUT --tasks`). Earlier: `design/store/hero.png` (Ember + Liquid) or
+- Hero image (1440x720): `design/store/hero_task.jpg` (Drain timing a task, the finish screen with estimated
+  vs actual behind; made with `design/tools/hero.py OUT.jpg --task`; JPEG to stay under 150 KB). Before it:
+  `design/store/hero_tasks.png` (today's tasks + Drain, 1.1.0; `design/tools/hero.py OUT --tasks`). Earlier: `design/store/hero.png` (Ember + Liquid) or
   `design/store/hero_drain_mono.png`, made with `design/tools/hero.py OUT [FRONT BACK]`
 - Cover image (500x500): one of `design/store/covers/cover_<style>.png` (comparison: `cover_sheet.png`),
   made with `design/tools/cover.py design/store/covers`
