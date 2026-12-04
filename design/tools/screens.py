@@ -540,6 +540,22 @@ def stats(dc, f):
     text(dc, cx, cy + int(152 * s), FONT_XTINY, f"{week} in 7 days, goal {goal}", DIM)
 
 
+def more_below(dc, rise):
+    """MainView.drawMoreBelow: the grey chevron at the bottom (DOWN shows the statistics). `rise` comes from
+    the style (Style.arrowRise: 19, Classic 35)."""
+    s = W / 390.0
+    cx, half = W // 2, int(9 * s)
+    y = W - int(rise * s)
+    dc.setColor(0x777777)
+    dc.setPenWidth(3 if W > 300 else 2)
+    dc.drawLine(cx - half, y - half // 2, cx, y + half // 2)
+    dc.drawLine(cx, y + half // 2, cx + half, y - half // 2)
+    dc.setPenWidth(1)
+
+
+ARROW_RISE = {"classic": 35}
+
+
 # ---------------------------------------------------------------------------
 
 # A week that matches the other shots: goal 8, today 5 so far, the 3 days before met -> 3-day streak.
@@ -563,6 +579,8 @@ for n, (name, fn, f) in enumerate(SHOTS, 1):
     dc = Dc()
     dc.clear()
     fn(dc, f)
+    if name != "stats":
+        more_below(dc, ARROW_RISE.get(name, 19))
     path = f"{OUT}/screen_{n}_{name}.png"
     dc.result().save(path, optimize=True)
     print("wrote", path)

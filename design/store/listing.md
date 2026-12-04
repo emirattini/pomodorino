@@ -97,6 +97,10 @@ Version 1.0.0: first release (Forerunner 165).
   `design/tools/store_icons.py`.
 - Icon: the store takes it from the app package. If the form asks for a bigger image, the original photo is on
   Wikimedia Commons (File:Tomates_cerises_Luc_Viatour.jpg) and can be cut out again with `design/tools/photo_icon.py`.
+- **Screenshots, the 5 the store allows (500x500, uploaded 4 December 2026):** `design/store/framed/shot_<n>_<name>.jpg` (JPEG: the store takes images under 150 KB), the
+  app's screens inside a drawn Forerunner 165 (no logo) on a deep red background, with an English caption: the timer on a task
+  (Ember), three styles (Liquid, Drain, Classic), today's tasks, estimated vs actual, the statistics. Made
+  with `design/tools/mockups.py design/store/framed` from the screens below.
 - Screenshots (390x390): `design/store/screens/screen_<n>_<name>.png`.
   - 1-6: one per style plus the statistics screen, made with `design/tools/screens.py design/store/screens` from a
     port of the styles' drawing code and the app's own fonts.
