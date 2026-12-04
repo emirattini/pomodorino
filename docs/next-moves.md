@@ -67,12 +67,29 @@ stays manual either way.
   buttons are missing), MIP screens with 64 colors, monochrome Instinct, rectangular screens. Test each in
   the simulator (149 device profiles are installed) before adding it to `manifest.xml`.
 
+### Battery (later)
+
+From reading the code, 2 December 2026; not measured yet. With the app closed it costs practically nothing:
+one background wake-up at each session end (and one for Time's up). With the app open, a tick every second
+redraws the screen; no sensors, no storage writes, no network in it. Two small wastes:
+
+1. **The tick redraws whatever is on top**: menu, statistics, pickers get repainted every second for
+   nothing. Fix: tick (or request the redraw) only while the timer screen is showing. A few lines.
+2. **The tick probably keeps going with the screen off**, if the app is left open. Connect IQ only tells
+   watch faces when the screen sleeps, so there's no clean fix; pressing BACK after START is the habit
+   that costs nothing (the timer and its notification keep working).
+
+Measure before changing anything (the simulator has no battery model): on the watch, note the battery %
+over 2 quiet hours on the watch face, then over 2 hours with Pomodorino open and a timer running. A
+percent or two of difference is nothing to fix; several percent per hour would make the tick worth work.
+
 ## 4. Translations
 
 **Done** for 1.2: Italian, French, German and Spanish (`garmin/resources-ita/`, `-fre/`, `-deu/`, `-spa/`), with the
 accented letters added to the styles' fonts; checked in all five styles on 390 and 240 px screens. Still in
 English: the credits screen and the server's pages (connect, privacy). Before the release, have a native
-speaker read each file. The store listing could be translated too (`design/store/`).
+speaker read each file, including the three Time's up texts added on 2 December (`WakeTimeUp`, `TimeUp`,
+`TodayMin`). The store listing could be translated too (`design/store/`).
 
 ## 5. Other task apps
 
