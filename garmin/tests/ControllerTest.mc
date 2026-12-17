@@ -187,6 +187,20 @@ module ControllerTest {
         return ok;
     }
 
+    // "Alarm sound": on by default (tone and vibration); turned off, it stays off when the app opens again.
+    (:test)
+    function alarmSoundSetting(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        var ok = Check.eq(logger, "on by default", c.soundOn(), true);
+        c.setSetting("sound", false);
+        ok = ok && Check.eq(logger, "off", c.soundOn(), false)
+            && Check.eq(logger, "saved", (Application.Storage.getValue("settings") as Dictionary)["sound"], false)
+            && Check.eq(logger, "kept after reopening", new TestController(noon()).soundOn(), false);
+        end(saved);
+        return ok;
+    }
+
     // ---- focus time on a task ----
 
     // Rounded down to the minute, except that a pomodoro cut short after more than 30 s counts as 1.

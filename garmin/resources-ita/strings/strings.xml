@@ -45,6 +45,8 @@
     <string id="DailyGoal">Obiettivo giornaliero</string>
     <string id="AutoStart">Avvio automatico</string>
     <string id="AutoStartSub">La sessione dopo parte da sola</string>
+    <string id="AlarmSound">Suono allarme</string>
+    <string id="AlarmSoundSub">Spento: solo vibrazione</string>
     <string id="UnitMin">min</string>
     <string id="UnitPomodoros">pomodori</string>
     <string id="PickerSave">START per salvare</string>

@@ -103,6 +103,8 @@ function openSettings(ctrl as PomoController) as Void {
     }
     menu.addItem(new WatchUi.ToggleMenuItem(Tr.s(Rez.Strings.AutoStart), Tr.s(Rez.Strings.AutoStartSub), "auto",
         ctrl.settings["auto"] as Boolean, null));
+    menu.addItem(new WatchUi.ToggleMenuItem(Tr.s(Rez.Strings.AlarmSound), Tr.s(Rez.Strings.AlarmSoundSub), "sound",
+        ctrl.soundOn(), null));
     WatchUi.pushView(menu, new SettingsMenuDelegate(ctrl), WatchUi.SLIDE_LEFT);
 }
 
@@ -122,7 +124,7 @@ class SettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             WatchUi.pushView(picker, new StylePickerDelegate(picker, _ctrl, item), WatchUi.SLIDE_LEFT);
             return;
         }
-        if (key.equals("auto")) {
+        if (key.equals("auto") || key.equals("sound")) {
             _ctrl.setSetting(key, (item as WatchUi.ToggleMenuItem).isEnabled());
             return;
         }

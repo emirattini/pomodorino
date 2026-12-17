@@ -39,6 +39,7 @@ module PomoEngine {
             "every" => 4,    // long break after N pomodoros
             "goal" => 8,     // daily pomodoro target
             "auto" => false, // auto-start next session
+            "sound" => true, // a tone with the vibration when a session ends (off: vibration only)
             "style" => 0     // main screen style (see Styles.mc)
         }, KEY_SETTINGS);
     }

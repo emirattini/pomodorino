@@ -11,7 +11,7 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 ## Features
 
 - **Pomodoro sessions**: focus, short break, and a long break every N pomodoros. Defaults are 25 / 5 / 15 min with a long break every 4.
-- **Runs in the background**: the timer is based on wall-clock time. You can exit the app and when a session ends the watch prompts *"Pomodoro done! Break time."*. Tap it to reopen the app. With the app open you get vibration, a tone, and the backlight instead.
+- **Runs in the background**: the timer is based on wall-clock time. You can exit the app and when a session ends the watch prompts *"Pomodoro done! Break time."*. Tap it to reopen the app. With the app open you get vibration, a tone, and the backlight instead (turn off Settings → Alarm sound for vibration only).
 - **Daily goal**: an outer gold ring fills as you complete pomodoros. You also get a streak of consecutive goal days and a 7-day bar chart.
 - **Break now**: in the menu during a focus, ends it early and starts a short break. Focus cut short (Break now,
   restart, stop) still counts as time: on the task, in the week's total, and as a dimmer part of the next goal
@@ -20,7 +20,7 @@ Free, and it stays free. If it helps you focus, you can [buy me a coffee ☕](ht
 - **5 screen styles**: Ember, Drain, Mono, Liquid, Classic. Pick one in Settings → Style, which shows a live preview of each.
 - **Glance**: in the watch's widget list: *Pomodorino*, a progress bar in the session's color (red focus, green break, blue long break), and the task being worked on or the most urgent task of the day, with its minutes done out of the estimate (`20/50'`).
 - **In 5 languages**: English, Italian, French, German and Spanish, following the watch's language.
-- **On-watch settings**: style, focus, short break, long break, long break interval, daily goal, auto-start.
+- **On-watch settings**: style, focus, short break, long break, long break interval, daily goal, auto-start, alarm sound.
 - **Tasks (optional)**: work on today's tasks from Todoist. Pick a task when the app opens and see its title on
   the timer. When you finish, you get *estimated vs actual* time, can complete the task, and the focus time is
   logged on it. A task with an estimate tells you when today's focus on it reaches the estimate (*Time's
@@ -87,7 +87,7 @@ Check that longer text fits in the simulator (Settings → Language), on a small
 ## Notes & limitations
 
 - Garmin lets background events fire at most **once every 5 minutes**. With a short break under 5 min, the notification for its end may arrive a little late when the app is closed. While the app is open, alerts are always exact.
-- The background prompt depends on your watch's notification and Do Not Disturb settings.
+- The background prompt depends on your watch's notification and Do Not Disturb settings. Alarm sound only applies while the app is open.
 - Pomodoros are counted on the day they finish. Changing the daily goal updates today but not past days.
 - Task mode needs the phone connected to fetch tasks. Without it, the last list is shown and finished sessions wait
   in a queue (up to 50) until the phone is back. The app asks for the *Communications* permission for this.

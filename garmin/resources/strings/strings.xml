@@ -65,6 +65,8 @@
     <string id="DailyGoal">Daily goal</string>
     <string id="AutoStart">Auto-start</string>
     <string id="AutoStartSub">Next session starts itself</string>
+    <string id="AlarmSound">Alarm sound</string>
+    <string id="AlarmSoundSub">Off: vibration only</string>
     <string id="UnitMin">min</string>
     <string id="UnitPomodoros">pomodoros</string>
     <string id="PickerSave">START to save</string>

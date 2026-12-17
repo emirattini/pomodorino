@@ -163,6 +163,11 @@ class PomoController {
         return state["end"] as Number;
     }
 
+    // Whether a session's end plays a tone besides the vibration ("Alarm sound" in Settings).
+    function soundOn() as Boolean {
+        return settings["sound"] as Boolean;
+    }
+
     function goal() as Number {
         return settings["goal"] as Number;
     }
@@ -460,7 +465,7 @@ class PomoController {
             }
             Attention.vibrate(vibe);
         }
-        if (Attention has :playTone) {
+        if (soundOn() && (Attention has :playTone)) {
             Attention.playTone(ended == PomoEngine.FOCUS ? Attention.TONE_SUCCESS : Attention.TONE_INTERVAL_ALERT);
         }
         if (Attention has :backlight) {
