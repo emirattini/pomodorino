@@ -21,13 +21,14 @@ class PomoServiceDelegate extends System.ServiceDelegate {
         var res = PomoEngine.roll(state, settings, now);
         var ended = res[1];
 
-        // A task with an estimate: the moment its focus today reaches it, if that's in the focus now going.
-        // Storage still holds the task as the app left it, so the focus completed since then is added here.
+        // A task with an estimate: the moment its focus reaches it (PomoEngine.towardEst), if that's in the
+        // focus now going. Storage still holds the task as the app left it, so the focus completed since
+        // then is added here.
         var upAt = null;
         var stored = Application.Storage.getValue("task");
         var task = (stored instanceof Dictionary) ? stored as Dictionary : null;
         if (task != null && task["day"] instanceof Number && (task["day"] as Number) >= Time.today().value()) {
-            var before = PomoEngine.taskSecToday(task);
+            var before = PomoEngine.towardEst(task);
             var lengths = res[2] as Array;
             for (var i = 0; i < lengths.size(); i++) {
                 before += lengths[i] as Number;

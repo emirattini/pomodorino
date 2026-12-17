@@ -55,7 +55,7 @@ class TaskLoadView extends WatchUi.View {
         var tasks = null;
         var title = Tr.s(Rez.Strings.Today);
         if (code == 200 && data instanceof Dictionary && data["tasks"] instanceof Array) {
-            tasks = TaskSync.withoutQueuedCompletes(data["tasks"] as Array);
+            tasks = TaskSync.withQueued(data["tasks"] as Array);
             TaskSync.saveTasks(tasks);
             TaskSync.flush(); // the phone is reachable: send what's waiting
         } else {
@@ -306,7 +306,8 @@ class TaskSummaryDelegate extends WatchUi.BehaviorDelegate {
 
 // ---- a new day with a task still selected, or its time is up ----
 
-// "Time's up" when the task's focus today reaches its estimate; the timer keeps going behind it.
+// "Time's up" when the task's focus reaches its estimate (today's, for a repeating task); the timer keeps
+// going behind it.
 function openTimeUp(ctrl as PomoController) as Void {
     if (ctrl.hasTask()) {
         var view = new StillWorkingView(ctrl, true);
@@ -342,7 +343,9 @@ class StillWorkingView extends WatchUi.View {
         drawTaskTitle(dc, cx, (h * 0.37).toNumber(), t["title"] as String);
         var spent = t["spent"] instanceof Number ? t["spent"] as Number : 0;
         if (_timeUp) {
-            Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, Tr.f(Rez.Strings.TodayMin, [minutesText(_ctrl.taskMinToday())]), Theme.DIM, 0);
+            var line = _ctrl.taskRepeats() ? Tr.f(Rez.Strings.TodayMin, [minutesText(_ctrl.taskMinToday())])
+                : Tr.f(Rez.Strings.SoFar, [minutesText(_ctrl.taskMinTowardEst())]);
+            Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, line, Theme.DIM, 0);
         } else if (spent > 0) {
             Draw.textFit(dc, cx, (h * 0.52).toNumber(), Graphics.FONT_XTINY, Tr.f(Rez.Strings.SoFar, [minutesText(spent)]), Theme.DIM, 0);
         }

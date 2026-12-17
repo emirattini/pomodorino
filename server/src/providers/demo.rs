@@ -6,17 +6,12 @@ use crate::model::{Session, Task};
 
 pub struct Demo;
 
-// (id, title, estimate in minutes, project)
-const TASKS: [(&str, &str, Option<u32>, &str); 4] = [
-    ("demo_1", "Write the Q4 report", Some(50), "Work"),
-    ("demo_2", "Review pull requests", Some(25), "Work"),
-    (
-        "demo_3",
-        "Study Rust: ownership chapter",
-        Some(75),
-        "Learning",
-    ),
-    ("demo_4", "Plan tomorrow", None, "Personal"),
+// (id, title, estimate in minutes, project, repeats every day)
+const TASKS: [(&str, &str, Option<u32>, &str, bool); 4] = [
+    ("demo_1", "Write the Q4 report", Some(50), "Work", false),
+    ("demo_2", "Review pull requests", Some(25), "Work", false),
+    ("demo_3", "Study Rust", Some(75), "Learning", true),
+    ("demo_4", "Plan tomorrow", None, "Personal", false),
 ];
 
 impl TaskProvider for Demo {
@@ -27,12 +22,13 @@ impl TaskProvider for Demo {
     async fn list_today(&self) -> Result<Vec<Task>, ProviderError> {
         let tasks = TASKS
             .iter()
-            .map(|&(id, title, estimate_min, project)| Task {
+            .map(|&(id, title, estimate_min, project, recurring)| Task {
                 id: id.to_string(),
                 title: title.to_string(),
                 estimate_min,
                 spent_min: None,
                 project: Some(project.to_string()),
+                recurring,
             })
             .collect();
         Ok(tasks)

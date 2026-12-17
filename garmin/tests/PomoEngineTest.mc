@@ -201,4 +201,17 @@ module PomoEngineTest {
         task["tup"] = false;
         return ok && Check.eq(logger, "paused", PomoEngine.timeUpAt(st, s, task, 1800), null);
     }
+
+    // Toward the estimate: today's focus for a repeating task (or one stored before "rec"), else the total.
+    (:test)
+    function towardEstimate(logger as Logger) as Boolean {
+        var task = { "spent" => 30, "prev" => 600, "foc" => 300 };
+        var ok = Check.eq(logger, "stored before rec", PomoEngine.towardEst(task), 900);
+        task["rec"] = true;
+        ok = ok && Check.eq(logger, "repeating", PomoEngine.towardEst(task), 900);
+        task["rec"] = false;
+        ok = ok && Check.eq(logger, "one-off: spent + this session", PomoEngine.towardEst(task), 1800 + 300);
+        task["spent"] = null;
+        return ok && Check.eq(logger, "one-off, nothing before", PomoEngine.towardEst(task), 300);
+    }
 }

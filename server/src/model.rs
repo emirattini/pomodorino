@@ -16,6 +16,9 @@ pub struct Task {
     pub estimate_min: Option<u32>,
     pub spent_min: Option<u32>,
     pub project: Option<String>,
+    /// A repeating task (Todoist keeps one id for every occurrence, so `spent_min` adds up all of
+    /// them): the watch's "Time's up" then compares the estimate with today's focus, not the total.
+    pub recurring: bool,
 }
 
 impl Task {
@@ -120,11 +123,12 @@ mod tests {
             estimate_min: Some(30),
             spent_min: None,
             project: None,
+            recurring: false,
         };
         let json = serde_json::to_string(&t).unwrap();
         assert_eq!(
             json,
-            r#"{"id":"1","title":"x","estimateMin":30,"spentMin":null,"project":null}"#
+            r#"{"id":"1","title":"x","estimateMin":30,"spentMin":null,"project":null,"recurring":false}"#
         );
     }
 

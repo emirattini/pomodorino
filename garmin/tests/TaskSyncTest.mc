@@ -54,10 +54,28 @@ module TaskSyncTest {
             { "k" => "s", "b" => { "taskId" => "a" } },
             { "k" => "c", "id" => "b" }
         ]);
-        var tasks = TaskSync.withoutQueuedCompletes([task("a", 0), task("b", 0), task("c", 0)]);
+        var tasks = TaskSync.withQueued([task("a", 0), task("b", 0), task("c", 0)]);
         var ok = Check.eq(logger, "tasks", tasks.size(), 2)
             && Check.eq(logger, "first", (tasks[0] as Dictionary)["id"], "a")
             && Check.eq(logger, "second", (tasks[1] as Dictionary)["id"], "c");
+        Check.restore(saved);
+        return ok;
+    }
+
+    // A list fetched while sessions are still queued already counts their minutes.
+    (:test)
+    function queuedSessionsAddTheirMinutes(logger as Logger) as Boolean {
+        var saved = Check.stash(KEYS);
+        Application.Storage.setValue("pending", [
+            { "k" => "s", "b" => { "taskId" => "a", "focusMin" => 25 } },
+            { "k" => "s", "b" => { "taskId" => "a", "focusMin" => 10 } },
+            { "k" => "s", "b" => { "taskId" => "b", "focusMin" => 5 } }
+        ]);
+        var noMinutes = { "id" => "b", "title" => "Task b", "spentMin" => null };
+        var tasks = TaskSync.withQueued([task("a", 60), noMinutes, task("c", 7)]);
+        var ok = Check.eq(logger, "a", (tasks[0] as Dictionary)["spentMin"], 95)
+            && Check.eq(logger, "b from nothing", (tasks[1] as Dictionary)["spentMin"], 5)
+            && Check.eq(logger, "c untouched", (tasks[2] as Dictionary)["spentMin"], 7);
         Check.restore(saved);
         return ok;
     }
