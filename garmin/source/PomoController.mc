@@ -483,7 +483,7 @@ class PomoController {
             Attention.vibrate(vibe);
         }
         if (soundOn() && (Attention has :playTone)) {
-            Attention.playTone(ended == PomoEngine.FOCUS ? Attention.TONE_SUCCESS : Attention.TONE_INTERVAL_ALERT);
+            playEndTone(ended == PomoEngine.FOCUS);
         }
         if (Attention has :backlight) {
             try {
@@ -492,6 +492,29 @@ class PomoController {
                 // AMOLED may refuse; not important
             }
         }
+    }
+
+    // The tone at the end of a phase: a focus (`focusEnded`) or a break. Watches pick one version at build
+    // time (monkey.jungle, excludeAnnotations): most play Garmin's built-in tones; the Forerunner 165 plays
+    // none of them (playTone stays silent with any TONE_*), only tones made of notes.
+    (:builtinTones)
+    private function playEndTone(focusEnded as Boolean) as Void {
+        Attention.playTone(focusEnded ? Attention.TONE_SUCCESS : Attention.TONE_INTERVAL_ALERT);
+    }
+
+    // Notes: [Hz, ms] each. End of a focus: three rising notes; end of a break: two falling ones.
+    (:customTones)
+    private function playEndTone(focusEnded as Boolean) as Void {
+        if (!(Attention has :ToneProfile)) {
+            return;
+        }
+        var notes = focusEnded ? [[2500, 120], [3150, 120], [4000, 280]] : [[4000, 180], [3150, 320]];
+        var profile = [] as Array<Attention.ToneProfile>;
+        for (var i = 0; i < notes.size(); i++) {
+            var n = notes[i] as Array<Number>;
+            profile.add(new Attention.ToneProfile(n[0], n[1]));
+        }
+        Attention.playTone({ :toneProfile => profile });
     }
 
     private function buzz(ms as Number) as Void {

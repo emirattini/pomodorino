@@ -1,6 +1,12 @@
 project.manifest = manifest.xml
 base.sourcePath = source;gen
 
+# End-of-phase tones (PomoController.playEndTone): Garmin's built-in tones, except on the Forerunner 165,
+# which plays only tones made of notes.
+base.excludeAnnotations = customTones
+fr165.excludeAnnotations = builtinTones
+fr165m.excludeAnnotations = builtinTones
+
 # Resources per screen size and per watch, under devices/ (written by tools/launcher_icons.py)
 round-240x240.resourcePath = $(round-240x240.resourcePath);devices/round-240x240
 round-260x260.resourcePath = $(round-260x260.resourcePath);devices/round-260x260
