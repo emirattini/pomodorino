@@ -153,9 +153,9 @@ module PomoEngine {
         }
     }
 
-    // When the selected task's focus today reaches its estimate, if that happens in the focus in progress
-    // (else null). `before`: the task's focus seconds today before this focus. `task` as PomoController
-    // stores it: "est" minutes, "tup" once it was reached (it's asked once a day).
+    // When the selected task's focus reaches its estimate, if that happens in the focus in progress
+    // (else null). `before`: the task's seconds toward the estimate before this focus (towardEst). `task`
+    // as PomoController stores it: "est" minutes, "tup" once it was reached (it's asked once a day).
     function timeUpAt(state as Dictionary, settings as Dictionary, task as Dictionary?, before as Number) as Number? {
         if (task == null || task["tup"] == true || !(task["est"] instanceof Number) || state["ph"] != FOCUS
                 || !(state["run"] as Boolean)) {
@@ -173,6 +173,17 @@ module PomoEngine {
     function taskSecToday(task as Dictionary) as Number {
         var prev = task["prev"] instanceof Number ? task["prev"] as Number : 0;
         return prev + (task["foc"] as Number);
+    }
+
+    // The task's seconds that count toward its estimate, as stored. A repeating task ("rec") is a daily
+    // timebox: today's focus. Any other task goes on across days: the minutes logged before this session
+    // ("spent", today's earlier sessions included) plus this one's ("foc").
+    function towardEst(task as Dictionary) as Number {
+        if (task["rec"] != false) {
+            return taskSecToday(task);
+        }
+        var spent = task["spent"] instanceof Number ? task["spent"] as Number : 0;
+        return spent * 60 + (task["foc"] as Number);
     }
 
     function wakeMessage(ended as Number, state as Dictionary) as String {

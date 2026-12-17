@@ -45,6 +45,14 @@ struct TodoistTask {
     #[serde(default)]
     priority: u8,
     duration: Option<Duration>,
+    /// `null` for a task without a date.
+    due: Option<Due>,
+}
+
+#[derive(Deserialize)]
+struct Due {
+    #[serde(default)]
+    is_recurring: bool,
 }
 
 #[derive(Deserialize)]
@@ -170,6 +178,7 @@ impl TaskProvider for Todoist {
                     .or_else(|| estimate::find(&t.description)),
                 title: estimate::strip(&t.content),
                 project: projects.get(&t.project_id).cloned(),
+                recurring: t.due.as_ref().is_some_and(|d| d.is_recurring),
                 spent_min: None,
                 id: t.id,
             })
@@ -240,5 +249,22 @@ mod tests {
             .map(|t| t.duration.as_ref().and_then(Duration::minutes))
             .collect();
         assert_eq!(minutes, [Some(30), None, None]);
+    }
+
+    #[test]
+    fn reads_whether_a_task_repeats() {
+        let json = r#"{"results":[
+            {"id":"1","content":"Study Rust","project_id":"p","due":{"date":"2026-12-17","string":"every day","is_recurring":true}},
+            {"id":"2","content":"Write report","project_id":"p","due":{"date":"2026-12-17","string":"today","is_recurring":false}},
+            {"id":"3","content":"Someday","project_id":"p","due":null},
+            {"id":"4","content":"Old shape","project_id":"p"}
+        ]}"#;
+        let page: Page<TodoistTask> = serde_json::from_str(json).unwrap();
+        let recurring: Vec<bool> = page
+            .results
+            .iter()
+            .map(|t| t.due.as_ref().is_some_and(|d| d.is_recurring))
+            .collect();
+        assert_eq!(recurring, [true, false, false, false]);
     }
 }

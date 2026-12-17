@@ -552,7 +552,8 @@ module ControllerTest {
     function timeUpWhenTodaysFocusReachesTheEstimate(logger as Logger) as Boolean {
         var saved = begin();
         var c = new TestController(noon());
-        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 40, "spentMin" => 40 }); // other days' time doesn't count
+        // A repeating task: other days' time doesn't count. "recurring" is left out, as from an older server.
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 40, "spentMin" => 40 });
         c.toggle();
         c.wait(1500);
         c.tick(false);
@@ -612,6 +613,80 @@ module ControllerTest {
         c.wait(60);
         c.tick(false);
         ok = ok && Check.eq(logger, "already over today", c.askTimeUp, false);
+        end(saved);
+        return ok;
+    }
+
+    // A task that doesn't repeat goes on across days: 60 of its 120 minutes were done before, so the other
+    // 60 today bring "Time's up".
+    (:test)
+    function oneOffTaskCountsEarlierDays(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 120, "spentMin" => 60, "recurring" => false });
+        var ok = Check.eq(logger, "repeats", c.taskRepeats(), false)
+            && Check.eq(logger, "can come", task(c)["tup"], false);
+        c.toggle();
+        c.wait(1500);
+        c.tick(false);
+        c.skipBreak();
+        c.wait(1500);
+        c.tick(false);
+        c.skipBreak();
+        c.wait(599);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "not yet", c.askTimeUp, false);
+        c.wait(1);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "time's up", c.askTimeUp, true)
+            && Check.eq(logger, "minutes so far", c.taskMinTowardEst(), 120)
+            && Check.eq(logger, "minutes today", c.taskMinToday(), 60);
+        end(saved);
+        return ok;
+    }
+
+    // A task that doesn't repeat and is already past its estimate: never asked again.
+    (:test)
+    function oneOffTaskAlreadyOverIsNotAsked(logger as Logger) as Boolean {
+        var saved = begin();
+        var c = new TestController(noon());
+        c.startTask({ "id" => "t1", "title" => "Task t1", "estimateMin" => 30, "spentMin" => 45, "recurring" => false });
+        c.toggle();
+        c.wait(60);
+        c.tick(false);
+        var ok = Check.eq(logger, "reached before", task(c)["tup"], true)
+            && Check.eq(logger, "not asked", c.askTimeUp, false);
+        end(saved);
+        return ok;
+    }
+
+    // A new day with a task that doesn't repeat: yesterday's time stays toward the estimate.
+    (:test)
+    function newDayKeepsAOneOffTasksTime(logger as Logger) as Boolean {
+        var saved = begin();
+        var y = yesterdaysTask(1200, 0); // 20 min yesterday, 10 before: 30 of 50
+        y["rec"] = false;
+        Application.Storage.setValue("task", y);
+        var c = new TestController(noon());
+        c.newDay();
+        var ok = Check.eq(logger, "spent", task(c)["spent"], 30)
+            && Check.eq(logger, "can come", task(c)["tup"], false)
+            && Check.eq(logger, "toward the estimate", c.taskMinTowardEst(), 30)
+            && Check.eq(logger, "today so far", c.taskSecToday(), 0);
+        c.toggle();
+        c.wait(1199);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "not yet", c.askTimeUp, false);
+        c.wait(1);
+        c.tick(false);
+        ok = ok && Check.eq(logger, "time's up", c.askTimeUp, true);
+
+        y = yesterdaysTask(3000, 2); // 50 min yesterday: over the estimate already
+        y["rec"] = false;
+        Application.Storage.setValue("task", y);
+        c = new TestController(noon());
+        c.newDay();
+        ok = ok && Check.eq(logger, "reached yesterday", task(c)["tup"], true);
         end(saved);
         return ok;
     }

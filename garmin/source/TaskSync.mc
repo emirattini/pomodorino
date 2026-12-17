@@ -115,19 +115,33 @@ module TaskSync {
         Application.Storage.setValue(KEY_CACHE, { "tasks" => tasks, "day" => Time.today().value() });
     }
 
-    // Drops the tasks this watch has completed but whose "complete" hasn't reached the server yet.
-    // Without this, a list fetched right after Complete task (while the request is still on its way)
-    // would bring the task back.
-    function withoutQueuedCompletes(tasks as Array) as Array {
+    // A list from the server, with what this watch did that hasn't reached the server yet. A queued
+    // "complete" drops its task: without this, a list fetched right after Complete task (while the
+    // request is still on its way) would bring the task back. A queued session adds its minutes, so a
+    // task's total (and "Time's up" on a task that goes on across days) counts them already.
+    function withQueued(tasks as Array) as Array {
         var q = queue();
         for (var i = 0; i < q.size(); i++) {
             var item = q[i] as Dictionary;
-            if (!"c".equals(item["k"])) {
+            var complete = "c".equals(item["k"]);
+            var b = item["b"];
+            var id = complete ? item["id"] : (b instanceof Dictionary ? b["taskId"] : null);
+            if (!(id instanceof String)) {
                 continue;
             }
             for (var j = tasks.size() - 1; j >= 0; j--) {
-                if ((item["id"] as String).equals((tasks[j] as Dictionary)["id"])) {
-                    tasks.remove(tasks[j]);
+                var t = tasks[j] as Dictionary;
+                if (!id.equals(t["id"])) {
+                    continue;
+                }
+                if (complete) {
+                    tasks.remove(t);
+                } else {
+                    var min = (b as Dictionary)["focusMin"];
+                    var spent = t["spentMin"];
+                    if (min instanceof Number) {
+                        t["spentMin"] = (spent instanceof Number ? spent : 0) + min;
+                    }
                 }
             }
         }

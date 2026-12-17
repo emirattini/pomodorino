@@ -26,6 +26,10 @@ pub struct Task {
   `None`. Serde maps `None` to JSON `null`. The compiler makes you handle the `None` case before you
   can use the value, which removes a whole class of crashes.
 - `#[serde(default)]` on `interrupted` means a missing field becomes `false` instead of an error.
+- **Nested JSON is a nested struct.** Todoist's `"due": { "is_recurring": true, ... }` is read as
+  `due: Option<Due>` with `struct Due { is_recurring: bool }` (`todoist.rs`). Fields you don't declare
+  (`date`, `string`) are simply skipped, and `Option` covers both `"due": null` and no `due` at all.
+  `t.due.as_ref().is_some_and(|d| d.is_recurring)` then reads "has a due date, and it repeats" (§7).
 
 ## 2. `String` vs `&str`: owning vs borrowing (everywhere)
 

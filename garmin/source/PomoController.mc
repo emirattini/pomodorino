@@ -26,13 +26,14 @@ class PomoController {
     // start (epoch s of the first start, 0 = not yet), foc (focus seconds of completed
     // pomodoros), pom (completed pomodoros), int (a pomodoro was cut short), day (midnight of the day
     // this time belongs to: each day's time is sent as its own session), last (epoch s of the last
-    // focus time added), prev (focus seconds on this task in earlier sessions today), tup (its focus today
-    // has reached the estimate, or it has none: "Time's up" is asked once a day)
+    // focus time added), prev (focus seconds on this task in earlier sessions today), rec (false: a task
+    // that doesn't repeat, whose estimate counts every day's time; else today's only, PomoEngine.towardEst),
+    // tup (its time has reached the estimate, or it has none: "Time's up" is asked once a day)
     var task as Dictionary? = null;
     // Set on the first open of a new day with a task still selected: MainView asks "Still working on
     // ...?" (StillWorkingView).
     var askContinue as Boolean = false;
-    // Set when the task's focus today reaches its estimate: "Time's up" (StillWorkingView), right away
+    // Set when the task's focus reaches its estimate: "Time's up" (StillWorkingView), right away
     // with the app open, else when it opens.
     var askTimeUp as Boolean = false;
     private var _ticker as Timer.Timer?;
@@ -71,7 +72,7 @@ class PomoController {
         }
         saveState();
         var k = task;
-        PomoEngine.scheduleWake(state, k == null ? null : PomoEngine.timeUpAt(state, settings, k, PomoEngine.taskSecToday(k)));
+        PomoEngine.scheduleWake(state, k == null ? null : PomoEngine.timeUpAt(state, settings, k, PomoEngine.towardEst(k)));
     }
 
     function onTick() as Void {
@@ -112,13 +113,13 @@ class PomoController {
         return ended;
     }
 
-    // The task's focus today has just reached its estimate: ask (once a day) whether to go on.
+    // The task's focus has just reached its estimate: ask (once a day) whether to go on.
     private function checkTimeUp() as Void {
         var t = task;
         if (t == null || t["tup"] == true || !(t["est"] instanceof Number)) {
             return;
         }
-        if (taskSecToday() >= (t["est"] as Number) * 60) {
+        if (PomoEngine.towardEst(t) + partialFocus() >= (t["est"] as Number) * 60) {
             t["tup"] = true;
             saveTask();
             askTimeUp = true;
@@ -293,16 +294,19 @@ class PomoController {
     // t: one task from the server's list.
     function startTask(t as Dictionary) as Void {
         var est = t["estimateMin"];
-        var prev = secToday(t["id"] as String);
-        task = {
+        // A server from before "recurring" sends none: every task is then a daily timebox, as before.
+        var rec = t["recurring"] != false;
+        var k = {
             "id" => t["id"], "title" => t["title"], "est" => est, "spent" => t["spentMin"],
             "sid" => TaskSync.newId(), "start" => 0, "foc" => 0, "pom" => 0, "int" => false,
-            "day" => today(), "prev" => prev, "tup" => !reachable(est, prev)
+            "day" => today(), "prev" => secToday(t["id"] as String), "rec" => rec
         };
+        k["tup"] = !reachable(est, PomoEngine.towardEst(k));
+        task = k;
         saveTask();
     }
 
-    // Whether "Time's up" can still come today: an estimate, not reached yet.
+    // Whether "Time's up" can still come: an estimate, not reached yet.
     private function reachable(est, secSoFar as Number) as Boolean {
         return est instanceof Number && est > 0 && secSoFar < (est as Number) * 60;
     }
@@ -326,6 +330,19 @@ class PomoController {
     // The same in minutes, rounded down.
     function taskMinToday() as Number {
         return taskSecToday() / 60;
+    }
+
+    // Whether the selected task repeats: its estimate is for each day, not for the whole task.
+    function taskRepeats() as Boolean {
+        var t = task;
+        return t == null || t["rec"] != false;
+    }
+
+    // The selected task's minutes toward its estimate (PomoEngine.towardEst), with the pomodoro in
+    // progress, rounded down.
+    function taskMinTowardEst() as Number {
+        var t = task;
+        return t == null ? 0 : (PomoEngine.towardEst(t) + partialFocus()) / 60;
     }
 
     // Seconds of focus in the pomodoro in progress (paused time doesn't count: "rem" stops).
@@ -408,10 +425,10 @@ class PomoController {
         t["int"] = false;
         t["day"] = midnight;
         t["prev"] = 0;
-        t["tup"] = !reachable(t["est"], 0);
+        t["tup"] = !reachable(t["est"], PomoEngine.towardEst(t));
         saveTask();
         askContinue = true;
-        askTimeUp = false; // yesterday's: the time starts again today
+        askTimeUp = false; // yesterday's: asked again today if the estimate isn't reached yet
         TaskSync.flush();
     }
 

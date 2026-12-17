@@ -111,11 +111,15 @@ Autenticazione: header `X-Api-Key: <apiKey>` su ogni richiesta.
 {
   "fetchedAt": "2026-11-23T08:00:00Z",
   "tasks": [
-    { "id": "t_123", "title": "Scrivere report Q4", "estimateMin": 30, "spentMin": 15, "project": "Lavoro" }
+    { "id": "t_123", "title": "Scrivere report Q4", "estimateMin": 30, "spentMin": 15, "project": "Lavoro", "recurring": false }
   ]
 }
 ```
 - `estimateMin` / `spentMin` possono essere `null`.
+- `recurring`: il task si ripete (Todoist `due.is_recurring`). Un task ricorrente ha lo stesso id a ogni
+  ripetizione, quindi `spentMin` somma tutti i giorni: per lui il "Time's up" dell'orologio confronta la stima
+  col focus di oggi. Per gli altri la confronta col totale (`spentMin` + la sessione in corso), così un task
+  da ~2h si può finire in più giorni. Se manca (server vecchio) l'orologio fa come per un task ricorrente.
 - Ordine: quello del provider (priorità/ordine manuale).
 
 ### `POST /v1/sessions`
