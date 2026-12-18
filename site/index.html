@@ -218,6 +218,7 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
     <ul class="points" data-reveal-each>
       <li><b>Time goes back to Todoist</b>Each day's focus on a task is added to it as a comment, like “🍅 3 · 75 min”.</li>
       <li><b>Estimates, your way</b>Write <code>~1h30</code> in the task title, or use Todoist's duration field.</li>
+      <li><b>Time's up</b>When your focus reaches a task's estimate, the watch tells you, even over several days.</li>
       <li><b>Works without your phone</b>Sessions wait on the watch and are sent the next time it can reach the phone.</li>
       <li><b>Complete from the wrist</b>Finish a task on the watch and it's checked off in Todoist.</li>
     </ul>
@@ -247,7 +248,7 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
 <section class="band" id="guide">
   <div class="narrow">
     <h2>Guide</h2>
-    <div class="toc"><a href="#g-buttons">Buttons</a><a href="#g-menu">Menu</a><a href="#g-settings">Settings</a><a href="#g-connect">Connect Todoist</a><a href="#g-tasks">Working on tasks</a><a href="#g-estimates">Estimates</a></div>
+    <div class="toc"><a href="#g-buttons">Buttons</a><a href="#g-menu">Menu</a><a href="#g-settings">Settings</a><a href="#g-connect">Connect Todoist</a><a href="#g-tasks">Working on tasks</a><a href="#g-estimates">Estimates</a><a href="#g-timesup">Time's up</a></div>
 
     <h3 id="g-buttons">Buttons</h3>
     <table class="stack">
@@ -259,16 +260,17 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
         <tr><td>BACK</td><td>Leave the app; the timer keeps running</td><td>Go back</td></tr>
       </tbody>
     </table>
-    <p>On touchscreen watches, taps on the timer screen are ignored on purpose.</p>
+    <p>On touchscreen watches, taps on the timer screen are ignored on purpose. The statistics (the last 7 days,
+    your daily goal and your streak) are on DOWN: a small arrow at the bottom of the timer points to them.</p>
 
     <h3 id="g-menu">Menu</h3>
     <dl>
       <dt>Choose task / Finish task</dt><dd>Pick one of today's tasks, or end the one you're on (you'll see estimated vs actual time).</dd>
       <dt>Skip break</dt><dd>During a break: start focusing now.</dd>
+      <dt>Break now</dt><dd>During a focus: end it now and start a short break. The time you focused still counts.</dd>
       <dt>Restart session</dt><dd>Reset the current timer. Focus time already spent on a task still counts.</dd>
       <dt>Stop</dt><dd>End the set and go back to the start (without a task).</dd>
-      <dt>Statistics</dt><dd>The last 7 days, your daily goal and your streak.</dd>
-      <dt>Settings</dt><dd>Style, times, daily goal and auto-start.</dd>
+      <dt>Settings</dt><dd>Style, times, daily goal, auto-start and alarm sound.</dd>
       <dt>Connect Todoist / Disconnect Todoist</dt><dd>Link or unlink your Todoist account.</dd>
     </dl>
 
@@ -283,6 +285,7 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
         <tr><td>Long break every</td><td>4 pomodoros</td><td>2 to 8</td></tr>
         <tr><td>Daily goal</td><td>8 pomodoros</td><td>1 to 30</td></tr>
         <tr><td>Auto-start</td><td>Off</td><td>On: the next session starts by itself (except after a long break)</td></tr>
+        <tr><td>Alarm sound</td><td>On</td><td>Off: vibration only when a session ends (while the app is open)</td></tr>
       </tbody>
     </table>
 
@@ -317,6 +320,18 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
       </tbody>
     </table>
     <p>The tag is hidden on the watch: “Report ~1h30” shows as “Report”.</p>
+
+    <h3 id="g-timesup">Time's up</h3>
+    <p>When your focus on a task reaches its estimate, the watch buzzes and shows <b>Time's up</b>, also with the
+    app closed. The timer keeps going: choose <b>Continue</b> to carry on, or <b>Finish task</b>.</p>
+    <p>What counts toward the estimate depends on the task:</p>
+    <ul>
+      <li><b>A task that doesn't repeat</b> counts all its time, over every day: do 60 minutes of “Report ~2h”
+      today and the other 60 tomorrow. Keep the same task (leave it open, or move it to another day): a new task
+      with the same name starts from zero.</li>
+      <li><b>A repeating task</b> (“every day” in Todoist) counts only today's time, so it works as a daily
+      timebox, like “Study Rust ~90”. It asks again each day.</li>
+    </ul>
   </div>
 </section>
 
@@ -336,6 +351,8 @@ footer img{width:56px;height:56px;float:left;margin-right:14px}
     <details><summary>Do I need Todoist?</summary><p>No. Without it, Pomodorino is a plain pomodoro timer with goals, streaks and statistics. With it, you work on your tasks. A free Todoist account is enough.</p></details>
     <details><summary>What happens to my data?</summary><p>Pomodorino's server talks to Todoist for the watch. It stores only your Todoist account id and access token, a fingerprint of your watch's key, and the minutes spent on each task: no name, email or location. <b>Disconnect Todoist</b> in the menu deletes all of it. Details on the <a href="https://pomodorino.erattini.workers.dev/privacy">privacy page</a>.</p></details>
     <details><summary>Does the timer keep going if I leave the app?</summary><p>Yes. When a session ends, the watch buzzes and asks you to open Pomodorino again.</p></details>
+    <details><summary>Which languages is it in?</summary><p>English, Italian, French, German and Spanish, following your watch's language.</p></details>
+    <details><summary>I don't hear a sound when a session ends</summary><p>The app plays a tone only while it's open, and only if <b>Alarm sound</b> is on in Settings. With the app closed, the watch's own notification alerts you, and it follows your watch's sound and Do Not Disturb settings.</p></details>
     <details><summary>Does it work with other task apps?</summary><p>Not yet: only Todoist for now.</p></details>
     <details><summary>Something doesn't work</summary><p>Open an issue on <a href="https://github.com/emirattini/pomodorino/issues">GitHub</a>, with your watch model.</p></details>
   </div>
