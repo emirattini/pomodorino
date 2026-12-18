@@ -15,7 +15,7 @@ use crate::db::Db;
 use crate::error::ApiError;
 use crate::keys;
 use crate::oauth;
-use crate::pages::{esc, page};
+use crate::pages::{STORE, esc, page};
 
 /// How long a pairing code works.
 const PAIR_TTL_SECS: i64 = 15 * 60;
@@ -170,8 +170,12 @@ pub async fn callback(req: Request, ctx: RouteContext<()>) -> Result<Response, A
 
     let response = page(
         "Connected",
-        "<p>Your watch is connected to Todoist. It will show today's tasks in a few seconds.</p>\
-         <p>You can close this page.</p>",
+        &format!(
+            "<p>Your watch is connected to Todoist. It will show today's tasks in a few seconds.</p>\
+             <p>Like Pomodorino? <a href=\"{STORE}\">A rating on the Connect IQ Store</a> helps others \
+             find it.</p>\
+             <p>You can close this page.</p>"
+        ),
     )?;
     // Clear the state cookie. Headers are set on a copy, then swapped in.
     let headers = response.headers().clone();
