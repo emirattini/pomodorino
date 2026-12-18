@@ -32,6 +32,7 @@ Work on your tasks (optional, needs a free Todoist account)
 - Connect Todoist once from your phone: no typing on the watch.
 - Pick one of today's tasks and the timer runs on it. The time you focus is added to the task as a comment.
 - At the end, see estimated vs actual time, then complete the task or keep it for later. Write an estimate in the task title, like "Report ~1h30", or use Todoist's duration.
+- Time's up: when your focus on a task reaches its estimate, the watch tells you, even with the app closed. A task can take several days: the estimate counts every day's time.
 - Left a task open overnight? Each day's time goes to Todoist separately, and the next morning the app asks if you're still on it.
 - No phone nearby? Sessions wait on the watch and are sent later.
 
@@ -40,6 +41,9 @@ The timer
 - A daily pomodoro goal, a streak of days you reached it, and a chart of the last 7 days.
 - Five watch-face styles to choose from: Ember, Drain, Mono, Liquid and Classic.
 - Optional auto-start of the next session.
+- Break now: end a focus early and take a break. The time still counts.
+- Alarm sound can be turned off, for vibration only.
+- In English, Italian, French, German and Spanish, following the watch's language.
 - START is button-only. Taps on the screen are ignored, so a stray touch can't pause your timer.
 
 Controls: START starts, pauses and resumes. UP opens the menu (tasks, skip break, restart, settings, Connect Todoist). DOWN shows the statistics.
@@ -67,6 +71,7 @@ A pomodoro timer for your wrist, with your Todoist tasks.
 • When you finish, see estimated vs actual time.
 • Keeps running in the background: the watch buzzes when it's break time.
 • Daily goal, streaks, a 7-day chart, and five styles to choose from.
+• In English, Italian, French, German and Spanish.
 
 START starts and pauses, UP opens the menu, DOWN shows your stats.
 
@@ -75,12 +80,16 @@ Pomodorino is not created by, affiliated with, or supported by Doist.
 
 Keep cooking! Enjoying it? Buy me a coffee: https://buymeacoffee.com/emileroutin
 
-## What's new (version 1.1.0)
+## What's new (version 1.2.1)
 
-- 45 watches: Forerunner 70 to 970, fēnix 7, 8, 9 and E, epix, Enduro 3 and 4, Instinct 3 AMOLED, MARQ.
-- Connect Todoist from your phone: today's tasks on the watch, time spent added to each task.
-- A task left open overnight: each day's time goes to Todoist on its own, and the next morning the app asks
-  whether you're still working on it.
+- Forerunner 165 and 165 Music: the end of a session now beeps too (before, it only vibrated).
+- Alarm sound: turn it off in Settings for vibration only. Thanks to carsio for this one!
+- Time's up on a task that takes more than a day counts every day's time; on a repeating task, only today's.
+
+Version 1.2.0: in Italian, French, German and Spanish; Time's up when a task's focus reaches its estimate;
+Break now; the statistics with DOWN.
+
+Version 1.1.0: 45 watches, and Todoist tasks on the watch with the time spent added to each task.
 
 Version 1.0.0: first release (Forerunner 165).
 
