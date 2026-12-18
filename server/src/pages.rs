@@ -10,6 +10,8 @@ const REPO: &str = "https://github.com/emirattini/pomodorino";
 /// The app's website (GitHub Pages, `site/` in the repo): features, a guide to the app, the FAQ.
 const SITE: &str = "https://emirattini.github.io/pomodorino/";
 const COFFEE: &str = "https://buymeacoffee.com/emileroutin";
+/// The app on the Connect IQ Store, where a rating helps other people find it.
+pub const STORE: &str = "https://apps.garmin.com/apps/66044958-1f08-4716-bb8c-f1d1efbdf841";
 
 /// The app's launcher tomato at 192 px (photo: Luc Viatour, CC BY-SA 3.0), built into the worker.
 /// `include_bytes!` reads the file at compile time, so there's nothing to upload separately.
