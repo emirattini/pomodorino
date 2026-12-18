@@ -68,7 +68,7 @@ A pomodoro timer for your wrist, with your Todoist tasks.
 
 • Focus 25 minutes, break 5, a long break every four. All times can be changed on the watch.
 • Connect Todoist from your phone, pick one of today's tasks, and your focus time is added to it.
-• When you finish, see estimated vs actual time.
+• Give a task an estimate ("Report ~1h30"): the watch tells you when you reach it, and at the end shows estimated vs actual.
 • Keeps running in the background: the watch buzzes when it's break time.
 • Daily goal, streaks, a 7-day chart, and five styles to choose from.
 • In English, Italian, French, German and Spanish.
@@ -84,7 +84,8 @@ Keep cooking! Enjoying it? Buy me a coffee: https://buymeacoffee.com/emileroutin
 
 - Forerunner 165 and 165 Music: the end of a session now beeps too (before, it only vibrated).
 - Alarm sound: turn it off in Settings for vibration only. Thanks to carsio for this one!
-- Time's up on a task that takes more than a day counts every day's time; on a repeating task, only today's.
+- Time's up now counts a task's time across days: start "Report ~2h" today, finish it tomorrow. A repeating
+  task still counts only today's.
 
 Version 1.2.0: in Italian, French, German and Spanish; Time's up when a task's focus reaches its estimate;
 Break now; the statistics with DOWN.
